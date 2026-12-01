@@ -52,7 +52,7 @@ The top of the home page is a gallery wall of 13 photos in uneven, staggered til
 
 ## Group photos
 
-- **Home page slider:** the full-width slider below "About the lab" (after Dr. Powell-Roach's introduction) shows `assets/gallery/group-1.jpg` … `group-3.jpg`. Captions are in `index.html` (search for `strip-slide`). The photo fills the width up to 1200px; on bigger screens it stays centred and a blurred copy of it (the `strip-bg` div, keep its file name the same as the `img`) fills both sides. The `object-position` on each `img` sets which part stays in view (lower % moves the crop up). To add more photos, copy one `<figure class="strip-slide">` block; the dots update themselves.
+- **Home page slider:** the full-width slider at the bottom of the page, just above the footer, shows `assets/gallery/group-1.jpg` … `group-3.jpg`. Captions are in `index.html` (search for `strip-slide`). The photo fills the width up to 1200px; on bigger screens it stays centred and a blurred copy of it (the `strip-bg` div, keep its file name the same as the `img`) fills both sides. The `object-position` on each `img` sets which part stays in view (lower % moves the crop up). To add more photos, copy one `<figure class="strip-slide">` block; the dots update themselves.
 - **Join the Lab page banner:** `join.html` shows `assets/gallery/group-1.jpg` across the top. To use a different photo, change the `src` in the `photo-banner` section.
 
 A missing file shows a "Group photo coming soon" placeholder. Wide landscape photos (at least 1800 px wide) look best.

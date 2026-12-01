@@ -323,39 +323,6 @@
       </div>
     </section>
 
-    <!-- ===== Group photo slider (full width) =====
-         Photos: assets/gallery/group-1.jpg … group-3.jpg.
-         For more photos, copy a <figure class="strip-slide"> block. -->
-    <section class="photo-strip" data-photo-strip aria-roledescription="carousel" aria-label="Powell-Roach Lab group photos">
-      <div class="strip-track">
-        <!-- On big screens the photo sits in the centre (max 1200px wide) and strip-bg, a blurred copy of the same photo,
-             fills both sides; keep its url() the same as the img src. object-position sets which part stays
-             in view: the second number moves the crop up (smaller %) or down (larger %). -->
-        <figure class="strip-slide" role="group" aria-roledescription="slide">
-          <div class="strip-bg" style="background-image: url('assets/gallery/group-1.jpg')" aria-hidden="true"></div>
-          <img src="assets/gallery/group-1.jpg" style="object-position: center 42%" alt="Four Powell-Roach Lab members standing together on a rooftop deck with the New York City skyline behind them">
-          <figcaption>The Powell-Roach Lab team</figcaption>
-        </figure>
-        <figure class="strip-slide" role="group" aria-roledescription="slide">
-          <div class="strip-bg" style="background-image: url('assets/gallery/group-2.jpg')" aria-hidden="true"></div>
-          <img src="assets/gallery/group-2.jpg" style="object-position: center 13%" alt="Lab members with guests in front of a Sickle Cell Association of New Jersey banner">
-          <figcaption>With the Sickle Cell Association of New Jersey</figcaption>
-        </figure>
-        <figure class="strip-slide" role="group" aria-roledescription="slide">
-          <div class="strip-bg" style="background-image: url('assets/gallery/group-3.jpg')" aria-hidden="true"></div>
-          <img src="assets/gallery/group-3.jpg" style="object-position: center 38%" alt="Lab members smiling on a rooftop overlooking the Manhattan skyline under an autumn sky">
-          <figcaption>Powell-Roach Lab members</figcaption>
-        </figure>
-      </div>
-      <button class="strip-arrow strip-prev" type="button" aria-label="Previous photo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <button class="strip-arrow strip-next" type="button" aria-label="Next photo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-      <div class="strip-dots"></div>
-    </section>
-
     <!-- ===== Research areas ===== -->
     <section class="section section-soft" id="research-areas">
       <div class="container">
@@ -476,6 +443,39 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </div>
       </div>
+    </section>
+
+    <!-- ===== Group photo slider (full width) =====
+         Photos: assets/gallery/group-1.jpg … group-3.jpg.
+         For more photos, copy a <figure class="strip-slide"> block. -->
+    <section class="photo-strip" data-photo-strip aria-roledescription="carousel" aria-label="Powell-Roach Lab group photos">
+      <div class="strip-track">
+        <!-- On big screens the photo sits in the centre (max 1200px wide) and strip-bg, a blurred copy of the same photo,
+             fills both sides; keep its url() the same as the img src. object-position sets which part stays
+             in view: the second number moves the crop up (smaller %) or down (larger %). -->
+        <figure class="strip-slide" role="group" aria-roledescription="slide">
+          <div class="strip-bg" style="background-image: url('assets/gallery/group-1.jpg')" aria-hidden="true"></div>
+          <img src="assets/gallery/group-1.jpg" style="object-position: center 42%" alt="Four Powell-Roach Lab members standing together on a rooftop deck with the New York City skyline behind them">
+          <figcaption>The Powell-Roach Lab team</figcaption>
+        </figure>
+        <figure class="strip-slide" role="group" aria-roledescription="slide">
+          <div class="strip-bg" style="background-image: url('assets/gallery/group-2.jpg')" aria-hidden="true"></div>
+          <img src="assets/gallery/group-2.jpg" style="object-position: center 13%" alt="Lab members with guests in front of a Sickle Cell Association of New Jersey banner">
+          <figcaption>With the Sickle Cell Association of New Jersey</figcaption>
+        </figure>
+        <figure class="strip-slide" role="group" aria-roledescription="slide">
+          <div class="strip-bg" style="background-image: url('assets/gallery/group-3.jpg')" aria-hidden="true"></div>
+          <img src="assets/gallery/group-3.jpg" style="object-position: center 38%" alt="Lab members smiling on a rooftop overlooking the Manhattan skyline under an autumn sky">
+          <figcaption>Powell-Roach Lab members</figcaption>
+        </figure>
+      </div>
+      <button class="strip-arrow strip-prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="strip-arrow strip-next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <div class="strip-dots"></div>
     </section>
   </main>
 
