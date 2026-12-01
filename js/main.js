@@ -162,11 +162,10 @@
     reveals.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  /* ---------- Hero: combined carousel (headline messages + photo stories) ----------
-     One set of arrows, dots and autoplay steps through the headline messages, then
-     through every photo in the collage: each photo is highlighted and its story is
-     shown in the text column. Hovering a photo shows its story right away; clicking
-     it opens it large in the lightbox. */
+  /* ---------- Hero: headline slider + photo collage ----------
+     The arrows, dots and autoplay step through the headline messages only.
+     Hovering a photo shows its story in the text column (only while hovered);
+     clicking it opens it large in the lightbox. */
   var hero = $(".hero");
   if (hero) {
     var slides = $$(".slide", hero);
@@ -176,18 +175,17 @@
     var storyTag = $(".story-tag", hero), storyTitle = $(".story-title", hero), storyFact = $(".story-fact", hero);
     var dotsWrap = $(".dots", hero);
     var DELAY = 7000;
-    var total = slides.length + ctiles.length;
+    var total = slides.length;
     var idx = 0, timer = null, hoverTile = null, hoverTimer = null;
     hero.style.setProperty("--slide-ms", DELAY + "ms");
 
     var go, restart;
     var dots = [];
     for (var k = 0; k < total; k++) (function (i) {
-      var isPhoto = i >= slides.length;
       var b = document.createElement("button");
-      b.className = "dot" + (isPhoto ? " dot-photo" : "") + (i === slides.length ? " dot-first-photo" : "");
+      b.className = "dot";
       b.type = "button";
-      b.setAttribute("aria-label", isPhoto ? "Show photo: " + ctiles[i - slides.length].dataset.title : "Show message " + (i + 1));
+      b.setAttribute("aria-label", "Show slide " + (i + 1));
       b.addEventListener("click", function () { go(i); restart(); });
       dotsWrap.appendChild(b);
       dots.push(b);
@@ -205,10 +203,8 @@
       }
       copy.classList.toggle("show-story", !!tile);
     };
-    // a hovered photo wins; otherwise show whatever the carousel is on
-    var render = function () {
-      showStory(hoverTile || (idx >= slides.length ? ctiles[idx - slides.length] : null));
-    };
+    // a photo story shows only while that photo is hovered (or keyboard-focused)
+    var render = function () { showStory(hoverTile); };
 
     go = function (n) {
       idx = (n + total) % total;

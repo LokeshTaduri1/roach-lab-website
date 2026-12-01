@@ -396,13 +396,7 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .story-more::before { content: ""; width: 22px; height: 2px; background: currentColor; }
 .hero-copy.show-story .slides { opacity: 0; transform: translateY(-10px); pointer-events: none; }
 .hero-copy.show-story .story { opacity: 1; transform: none; }
-/* combined dots: long = headline messages, short = photo stories */
-.collage-hero .carousel-controls { gap: 12px; }
 .collage-hero .carousel-btn { flex: none; }
-.collage-hero .dots { gap: 4px; align-items: center; }
-.collage-hero .dot { width: 18px; flex: none; }
-.collage-hero .dot-photo { width: 6px; }
-.collage-hero .dot-first-photo { margin-left: 7px; }
 
 .collage-hint { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; font-size: .85rem; color: var(--muted); }
 .collage-hint::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--scarlet); animation: hint-pulse 2.2s ease-out infinite; }
