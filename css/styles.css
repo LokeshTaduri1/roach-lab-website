@@ -370,8 +370,8 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
    ========================================================= */
 .collage-hero { display: block; min-height: 0; padding: clamp(24px, 3.4vw, 48px) 0 0; }
 .collage-wrap {
-  max-width: 1340px; display: grid; align-items: center;
-  grid-template-columns: minmax(320px, .66fr) 1.5fr; gap: clamp(28px, 3.6vw, 60px);
+  max-width: 1480px; display: grid; align-items: center;
+  grid-template-columns: minmax(300px, .52fr) 1.6fr; gap: clamp(24px, 3vw, 48px);
 }
 
 /* left column: rotating headline, swapped for the hovered photo's story */
@@ -380,7 +380,7 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .copy-stack > .slides, .copy-stack > .story { grid-area: 1 / 1; }
 .collage-hero .slides { display: grid; min-height: 0; max-width: 520px; transition: opacity .35s var(--ease), transform .45s var(--ease); }
 .collage-hero .slide, .collage-hero .slide.active { grid-area: 1 / 1; position: relative; inset: auto; }
-.collage-hero h1 { font-size: clamp(2rem, 3.1vw, 3rem); margin-bottom: 16px; }
+.collage-hero h1 { font-size: clamp(2rem, 2.8vw, 2.8rem); margin-bottom: 16px; }
 .collage-hero p.lead { font-size: clamp(1rem, 1.25vw, 1.14rem); }
 .collage-hero .hero-actions { margin-top: 24px; }
 .collage-hero .carousel-controls { margin-top: 28px; transition: opacity .3s; }
@@ -435,7 +435,7 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .collage.has-active .ctile:not(.is-active) { filter: grayscale(.7) brightness(1.04); opacity: .55; }
 
 /* credits line under the collage */
-.collage-foot { max-width: 1340px; display: flex; justify-content: flex-end; padding-top: 14px; padding-bottom: clamp(18px, 2.4vw, 30px); }
+.collage-foot { max-width: 1480px; display: flex; justify-content: flex-end; padding-top: 14px; padding-bottom: clamp(18px, 2.4vw, 30px); }
 .photo-credits { font-size: .78rem; color: var(--muted); max-width: 720px; }
 .photo-credits summary { cursor: pointer; text-align: right; list-style: none; }
 .photo-credits summary::-webkit-details-marker { display: none; }
