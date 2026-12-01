@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Sora:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261201j">
+  <link rel="stylesheet" href="css/styles.css?v=20261201k">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -294,12 +294,21 @@
         <div class="reveal">
           <span class="eyebrow">About the lab</span>
           <h2>Better pain care for everyone living with sickle cell disease</h2>
-          <p>Sickle cell disease (SCD) is an inherited blood disorder. Red blood cells take a rigid, crescent ("sickle") shape and can block blood flow. Sudden, severe pain episodes, called vaso-occlusive crises, are its most common complication. Many adults also live with chronic pain every day.</p>
-          <p>The Powell-Roach Lab at Rutgers University studies the biological, psychological and social sides of SCD pain. Our goal is to turn what we learn into better assessment, treatment and support.</p>
+          <!-- Text in three lengths (see .len-* in css/styles.css): len-long = computers,
+               len-medium = tablets, len-short = phones. Edit all versions together. -->
+          <p>
+            <span class="len-long">Sickle cell disease (SCD) is an inherited blood disorder. Red blood cells take a rigid, crescent ("sickle") shape and can block blood flow. Sudden, severe pain episodes, called vaso-occlusive crises, are its most common complication. Many adults also live with chronic pain every day.</span>
+            <span class="len-medium">Sickle cell disease (SCD) is an inherited blood disorder in which rigid, crescent-shaped ("sickle") red blood cells can block blood flow. This causes sudden, severe pain crises, and many adults also live with chronic pain every day.</span>
+            <span class="len-short">Sickle cell disease (SCD) is an inherited blood disorder that causes sudden, severe pain crises, and many adults live with chronic pain every day. Our lab at Rutgers studies SCD pain to improve how it is assessed and treated.</span>
+          </p>
+          <p class="hide-phone">
+            <span class="len-long">The Powell-Roach Lab at Rutgers University studies the biological, psychological and social sides of SCD pain. Our goal is to turn what we learn into better assessment, treatment and support.</span>
+            <span class="len-medium">The Powell-Roach Lab at Rutgers studies the biological, psychological and social sides of SCD pain to improve assessment, treatment and support.</span>
+          </p>
           <ul class="check-list">
-            <li>Characterizing acute and chronic pain across the lifespan</li>
-            <li>Developing patient-centered assessment and self-management tools</li>
-            <li>Addressing stigma, bias and inequities in pain care</li>
+            <li><span class="hide-phone">Characterizing acute and chronic pain across the lifespan</span><span class="len-short">Pain across the lifespan</span></li>
+            <li><span class="hide-phone">Developing patient-centered assessment and self-management tools</span><span class="len-short">Patient-centered tools</span></li>
+            <li><span class="hide-phone">Addressing stigma, bias and inequities in pain care</span><span class="len-short">Fairer, unbiased pain care</span></li>
           </ul>
           <a href="research.html" class="btn btn-outline">Learn more about our work</a>
         </div>
@@ -531,6 +540,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
 
-  <script src="js/main.js?v=20261201j"></script>
+  <script src="js/main.js?v=20261201k"></script>
 </body>
 </html>

@@ -43,7 +43,7 @@ The header and footer are repeated in each HTML file, so a change to one has to 
 
 ## Text in three lengths
 
-Dr. Powell-Roach's bio on `team.html` is written three times: `len-long` (computers), `len-medium` (tablets, up to 860px) and `len-short` (phones, up to 600px). The page shows only the one that fits the screen, so when the bio changes, update all three. The same classes can be used on any other text.
+Dr. Powell-Roach's bio on `team.html` and the "About the lab" text on `index.html` are written in several lengths: `len-long` (computers), `len-medium` (tablets, up to 860px) and `len-short` (phones, up to 600px). The page shows only the one that fits the screen, so when the bio changes, update all three. The same classes can be used on any other text.
 
 ## Home page collage
 
