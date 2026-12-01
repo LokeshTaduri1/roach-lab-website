@@ -10,10 +10,14 @@ index.html          Home: hero carousel, about, research areas, SCD facts, news,
 research.html       Research areas and methods
 team.html           PI profile and lab members (filterable, with bio popups)
 publications.html   Searchable and filterable publication list
-contact.html        Contact form, join-the-lab opportunities, FAQ
+join.html           Opportunities for students, trainees, collaborators and volunteers
+contact.html        Contact form, FAQ
+404.html            "Page not found" page (GitHub Pages and Netlify show it automatically for broken links)
 css/styles.css      All styles; brand colors are at the top in :root
 js/main.js          Navigation, carousel, counters, filters, modal, form validation
-js/publications-data.js   Publication entries (edit this to update the list)
+js/bloodflow.js     Animated blood-cell background in the home page hero
+js/publications-data.js   Publication entries from PubMed (edit this to update the list)
+assets/cells/       Pre-rendered blood-cell sprites used by bloodflow.js (rebuild with tools/build-sprites.*)
 assets/logo.svg     Lab logo mark (header, footer, page watermarks)
 assets/rutgers-favicon.ico, rutgers-icon.png   Official Rutgers "R" icon from rutgers.edu, used as the browser-tab / home-screen icon
 assets/logo-full.png      Logo + wordmark (transparent PNG) for slides and posters
@@ -30,11 +34,11 @@ assets/logo-full-dark.png Same, for dark backgrounds
 | Lab member photos | `assets/people/jeanene-barrett.jpg`, `ashley-iwu.jpg`, `lokesh-taduri.jpg`, `hyejin-jeon.jpg` (square crops; initials show until added) |
 | LinkedIn links | `team.html`: replace each `href="#"` on the LinkedIn links (the icon stays hidden until then) |
 | Research-interest blurbs | `team.html`: drafts, confirm with each person |
-| Publications (current entries are **samples**) | `js/publications-data.js` |
+| Publications | done: loaded from PubMed; add new papers at the top of `js/publications-data.js` |
 | News items | `index.html` (`#news` section) |
 | Department or school name | top bar in each page, if you want to show it |
 
-The header and footer are repeated in each HTML file, so a change to one has to be copied into all five.
+The header and footer are repeated in each HTML file, so a change to one has to be copied into all seven (including `join.html` and `404.html`).
 
 ## Group photos
 
