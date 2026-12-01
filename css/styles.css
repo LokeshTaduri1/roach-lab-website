@@ -369,9 +369,16 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
    collage) and --ar (its shape on phones).
    ========================================================= */
 .collage-hero { display: block; min-height: 0; padding: clamp(24px, 3.4vw, 48px) 0 0; }
+/* The text starts exactly where the header's "Powell-Roach Lab" title starts (same left
+   edge as .container); the collage is allowed to run further right, up to 1640px wide. */
+.collage-wrap, .collage-foot {
+  max-width: none;
+  padding-left: max(24px, calc((100% - var(--container)) / 2 + 24px));
+  padding-right: max(24px, calc((100% - 1640px) / 2 + 24px));
+}
 .collage-wrap {
-  max-width: 1480px; display: grid; align-items: center;
-  grid-template-columns: minmax(340px, .6fr) 1.45fr; gap: clamp(28px, 3vw, 48px);
+  display: grid; align-items: center;
+  grid-template-columns: minmax(340px, .58fr) 1.5fr; gap: clamp(28px, 3vw, 48px);
 }
 
 /* left column: rotating headline, swapped for the hovered photo's story */
@@ -435,7 +442,7 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .collage.has-active .ctile:not(.is-active) { filter: grayscale(.7) brightness(1.04); opacity: .55; }
 
 /* credits line under the collage */
-.collage-foot { max-width: 1480px; display: flex; justify-content: flex-end; padding-top: 14px; padding-bottom: clamp(18px, 2.4vw, 30px); }
+.collage-foot { display: flex; justify-content: flex-end; padding-top: 14px; padding-bottom: clamp(18px, 2.4vw, 30px); }
 .photo-credits { font-size: .78rem; color: var(--muted); max-width: 720px; }
 .photo-credits summary { cursor: pointer; text-align: right; list-style: none; }
 .photo-credits summary::-webkit-details-marker { display: none; }
@@ -493,6 +500,9 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
   }
   .ctile-tag { display: none; }
   .photo-credits ul { columns: 1; }
+}
+@media (max-width: 600px) { /* same side margins as .container on phones */
+  .collage-wrap, .collage-foot { padding-left: 16px; padding-right: 16px; }
   .lightbox { max-width: calc(100vw - 20px); }
 }
 
