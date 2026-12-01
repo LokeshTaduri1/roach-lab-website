@@ -1,17 +1,30 @@
-Photos for the home page mosaic (the tiles at the top of index.html).
+Photos for the home page collage (the gallery wall at the top of index.html).
 
-Save each photo in this folder with exactly this file name. The tile shows the
-photo automatically; until then it shows its coloured illustrated panel.
+Each photo has two files:
+  <name>-sm.webp   shown in the collage (about 720 px on the long side)
+  <name>.webp      shown when a visitor clicks the photo (about 1400 px)
 
-  celebration.jpg   large square tile   "Celebrating every birthday"  (birthday, party, family celebration)
-  hospital.jpg      tall tile           "When a pain crisis hits"     (hospital visit, talking with a nurse or doctor)
-  treatment.jpg     wide tile           "New ways to treat SCD"       (receiving treatment, infusion, clinic)
-  home-care.jpg     small tile          "Care starts at home"         (resting, drinking water, staying warm)
-  everyday.jpg      small tile          "Pain you can't see"          (friends, enjoying life, being happy)
+To swap a photo, replace both files (keep the names), then in index.html update that
+tile's data-alt (description) and data-credit, and the matching line in the
+"Photo credits" list under the collage.
 
-Tips
-- JPG, at least 1000 px on the short side, under about 400 KB. Faces near the centre
-  crop best, because each tile shows a different shape on phones and computers.
-- After adding a photo, update that tile's alt text in index.html to describe it.
-- Only use photos of real patients with their written permission (and a parent's for
-  children), or licensed stock photos.
+Current photos (all free to use; credits are also shown on the site):
+
+  living         Couple outdoors             Bill Branson, National Cancer Institute   public domain
+  newborn        Newborn yawning             Tim Bish, via Unsplash                    CC0
+  iv-drip        IV drip in a hospital       SSgt Madeline Herzog, U.S. Air Force      public domain
+  checkup        Doctor takes blood pressure Bill Branson, National Cancer Institute   public domain
+  birthday       Birthday cake with candles  Sergei Solovev, via Unsplash              CC0
+  family-smile   Mother and daughter         Bill Branson, National Cancer Institute   public domain
+  joy            Woman with flower crown     Autumn Goodman, via Unsplash              CC0
+  blood-smear    Sickle cell blood smear     Ed Uthman                                 CC BY 2.0 (credit required)
+  care-team      Teen, mother and doctor     Rhoda Baer, National Cancer Institute     public domain
+  history-1995   NIH hydroxyurea announcement, NIH Record Feb. 14, 1995               public domain
+  genetics       Scientist teaching DNA lab  John Crawford, National Cancer Institute  public domain
+  home           Family playing a board game Bill Branson, National Cancer Institute   public domain
+  (community tile uses assets/gallery/group-2.jpg, the lab's own photo)
+
+Sources: Wikimedia Commons file pages for each title above.
+
+Only use photos of real patients with their written permission (and a parent's for
+children). The site says the photos are illustrative and do not show specific patients.

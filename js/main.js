@@ -227,48 +227,99 @@
     restart();
   }
 
-  /* ---------- Hero photo mosaic: hover (mouse) or tap (touch) a tile to show its fact ---------- */
-  var mosaic = $(".mosaic");
-  if (mosaic) {
-    var tiles = $$(".tile:not(.tile-intro)", mosaic);
-    var setOpen = function (tile, on) {
-      tile.classList.toggle("is-open", on);
-      mosaic.classList.toggle("has-open", !!$(".tile.is-open", mosaic));
-    };
-    tiles.forEach(function (tile) {
-      // show the photo once it loads; if the file isn't there yet, keep the illustrated panel
-      var img = $(".tile-photo", tile);
-      if (img) {
-        var loaded = function () { tile.classList.add("has-photo"); };
-        var missing = function () { img.remove(); tile.classList.add("no-photo"); };
-        if (img.complete) { if (img.naturalWidth) loaded(); else missing(); }
-        else { img.addEventListener("load", loaded); img.addEventListener("error", missing); }
+  /* ---------- Hero photo collage ----------
+     Hover a photo: the text column shows its story. Click / tap: opens it large in the lightbox.
+     Moving the mouse over the hero drifts each photo slightly (how far: its --d). */
+  var collage = $(".collage");
+  if (collage) {
+    var ctiles = $$(".ctile", collage);
+    var copy = $(".hero-copy");
+    var storyTag = $(".story-tag"), storyTitle = $(".story-title"), storyFact = $(".story-fact");
+    var clearTimer = null;
+
+    var activate = function (tile) {
+      clearTimeout(clearTimer);
+      ctiles.forEach(function (t) { t.classList.toggle("is-active", t === tile); });
+      collage.classList.add("has-active");
+      if (copy && storyTitle) {
+        storyTag.textContent = tile.dataset.tag;
+        storyTitle.textContent = tile.dataset.title;
+        storyFact.textContent = tile.dataset.fact;
+        copy.classList.add("show-story");
       }
+    };
+    // short delay so moving between neighbouring photos doesn't flash the headline back
+    var deactivate = function () {
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(function () {
+        ctiles.forEach(function (t) { t.classList.remove("is-active"); });
+        collage.classList.remove("has-active");
+        if (copy) copy.classList.remove("show-story");
+      }, 160);
+    };
 
-      // soft light that follows the mouse
-      var glow = document.createElement("span");
-      glow.className = "tile-glow";
-      glow.setAttribute("aria-hidden", "true");
-      tile.appendChild(glow);
+    // lightbox (enlarged photo + story, with previous / next)
+    var lb = $(".lightbox"), lbIdx = 0;
+    var fillLightbox = function (i) {
+      lbIdx = (i + ctiles.length) % ctiles.length;
+      var t = ctiles[lbIdx], img = $(".lb-img", lb);
+      img.src = t.dataset.full;
+      img.alt = t.dataset.alt;
+      $(".lb-tag", lb).textContent = t.dataset.tag;
+      $(".lb-title", lb).textContent = t.dataset.title;
+      $(".lb-fact", lb).textContent = t.dataset.fact;
+      $(".lb-credit", lb).innerHTML = t.dataset.credit; // our own markup (may hold a licence link)
+      $(".lb-count", lb).textContent = (lbIdx + 1) + " / " + ctiles.length;
+      var next = new Image(); next.src = ctiles[(lbIdx + 1) % ctiles.length].dataset.full; // preload the next one
+    };
+    var openLightbox = function (i) {
+      if (!lb || typeof lb.showModal !== "function") return;
+      fillLightbox(i);
+      lb.showModal();
+    };
+    if (lb) {
+      $(".lb-close", lb).addEventListener("click", function () { lb.close(); });
+      $(".lb-prev", lb).addEventListener("click", function () { fillLightbox(lbIdx - 1); });
+      $(".lb-next", lb).addEventListener("click", function () { fillLightbox(lbIdx + 1); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); }); // click outside the card
+      lb.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") fillLightbox(lbIdx - 1);
+        if (e.key === "ArrowRight") fillLightbox(lbIdx + 1);
+      });
+    }
 
-      var pointer = "";
-      tile.addEventListener("pointerdown", function (e) { pointer = e.pointerType; });
-      tile.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") setOpen(tile, true); });
-      tile.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") setOpen(tile, false); });
-      tile.addEventListener("pointermove", function (e) {
-        if (e.pointerType !== "mouse") return;
-        var r = tile.getBoundingClientRect();
-        tile.style.setProperty("--mx", (e.clientX - r.left) + "px");
-        tile.style.setProperty("--my", (e.clientY - r.top) + "px");
-      });
-      tile.addEventListener("click", function () {
-        if (pointer === "mouse") return; // the mouse already opened it on hover
-        var on = !tile.classList.contains("is-open");
-        tiles.forEach(function (t) { if (t !== tile) setOpen(t, false); });
-        setOpen(tile, on);
-      });
-      tile.addEventListener("focusout", function () { setOpen(tile, false); });
+    ctiles.forEach(function (tile, i) {
+      tile.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") activate(tile); });
+      tile.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") deactivate(); });
+      tile.addEventListener("focus", function () { if (tile.matches(":focus-visible")) activate(tile); });
+      tile.addEventListener("blur", deactivate);
+      tile.addEventListener("click", function () { openLightbox(i); });
     });
+
+    // gentle depth: photos drift with the mouse, each by its own amount
+    var collageHero = $(".collage-hero");
+    if (collageHero && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      var depths = ctiles.map(function (t) { return parseFloat(t.style.getPropertyValue("--d")) || 5; });
+      var mx = 0, my = 0, raf = 0;
+      var drift = function () {
+        raf = 0;
+        ctiles.forEach(function (t, i) {
+          t.style.setProperty("--px", (-mx * depths[i]).toFixed(1) + "px");
+          t.style.setProperty("--py", (-my * depths[i] * 0.8).toFixed(1) + "px");
+        });
+      };
+      collageHero.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        var r = collage.getBoundingClientRect();
+        mx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
+        my = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
+        if (!raf) raf = requestAnimationFrame(drift);
+      });
+      collageHero.addEventListener("pointerleave", function () {
+        mx = my = 0;
+        if (!raf) raf = requestAnimationFrame(drift);
+      });
+    }
   }
 
   /* ---------- Photo icon (shared by slider + banner placeholders) ---------- */

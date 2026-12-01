@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Sora:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261201">
+  <link rel="stylesheet" href="css/styles.css?v=20261201b">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -110,47 +110,53 @@
   </nav>
 
   <main id="main">
-    <!-- ===== Hero: photo mosaic =====
-         One rectangle split into tiles of different sizes (layout: .mosaic in css/styles.css).
-         Hover (or tap) a tile to show its fact. Tile photos live in assets/tiles/; until a photo
-         is added, the tile shows its coloured illustrated panel (.tile-art) instead.
-         To change a photo, replace the file (keep the name) and update the img alt text. -->
-    <section class="hero mosaic-hero" aria-label="Lab highlights">
-      <div class="container mosaic-wrap">
-        <div class="mosaic">
-
-          <!-- Headline tile (rotating messages) -->
-          <div class="tile tile-intro t-hd" style="--i:0" aria-roledescription="carousel" aria-label="Lab highlights">
-          <div class="slides">
-            <div class="slide active" role="group" aria-roledescription="slide" aria-label="1 of 3">
-              <span class="eyebrow">Powell-Roach Lab · Rutgers</span>
-              <h1>Understanding pain in <em>sickle cell disease</em></h1>
-              <p class="lead">We study how people living with sickle cell disease experience pain, and we look for ways to make care more effective, compassionate and fair.</p>
-              <div class="hero-actions">
-                <a href="research.html" class="btn btn-primary">Explore our research
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-                <a href="team.html" class="btn btn-outline">Meet the team</a>
+    <!-- ===== Hero: photo collage =====
+         A gallery wall of 13 photos (positions traced from the lab's hand-drawn sketch).
+         Hover a photo: the text on the left shows its story. Click / tap: opens it large (the .lightbox dialog below).
+         Each tile: --x --y --w --h = position and size in % of the collage; --ar = its shape on phones;
+         --d = how far it drifts with the mouse; data-* = the text shown for it. Photos: assets/tiles/ (README has credits). -->
+    <section class="hero collage-hero" aria-label="Lab highlights">
+      <div class="container collage-wrap">
+        <div class="hero-copy">
+          <div class="copy-stack">
+            <div class="slides">
+              <div class="slide active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                <span class="eyebrow">Powell-Roach Lab · Rutgers</span>
+                <h1>Understanding pain in <em>sickle cell disease</em></h1>
+                <p class="lead">We study how people living with sickle cell disease experience pain, and we look for ways to make care more effective, compassionate and fair.</p>
+                <div class="hero-actions">
+                  <a href="research.html" class="btn btn-primary">Explore our research
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+                  <a href="team.html" class="btn btn-outline">Meet the team</a>
+                </div>
+              </div>
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                <span class="eyebrow">Patient-centered science</span>
+                <h1>Centering the voices of <em>patients &amp; families</em></h1>
+                <p class="lead">We work alongside people with sickle cell disease, their caregivers and clinicians, so our questions reflect what matters most in daily life.</p>
+                <div class="hero-actions">
+                  <a href="research.html#outcomes" class="btn btn-primary">Our approach
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+                  <a href="contact.html" class="btn btn-outline">Partner with us</a>
+                </div>
+              </div>
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                <span class="eyebrow">Join us</span>
+                <h1>Training the next generation of <em>pain researchers</em></h1>
+                <p class="lead">Students, trainees and collaborators who care about rigorous research and health equity are welcome to apply.</p>
+                <div class="hero-actions">
+                  <a href="join.html" class="btn btn-primary">Opportunities
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+                  <a href="publications.html" class="btn btn-outline">Read our work</a>
+                </div>
               </div>
             </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-              <span class="eyebrow">Patient-centered science</span>
-              <h1>Centering the voices of <em>patients &amp; families</em></h1>
-              <p class="lead">We work alongside people with sickle cell disease, their caregivers and clinicians, so our questions reflect what matters most in daily life.</p>
-              <div class="hero-actions">
-                <a href="research.html#outcomes" class="btn btn-primary">Our approach
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-                <a href="contact.html" class="btn btn-outline">Partner with us</a>
-              </div>
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-              <span class="eyebrow">Join us</span>
-              <h1>Training the next generation of <em>pain researchers</em></h1>
-              <p class="lead">Students, trainees and collaborators who care about rigorous research and health equity are welcome to apply.</p>
-              <div class="hero-actions">
-                <a href="join.html" class="btn btn-primary">Opportunities
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-                <a href="publications.html" class="btn btn-outline">Read our work</a>
-              </div>
+            <!-- filled in by js/main.js from the hovered photo -->
+            <div class="story" aria-hidden="true">
+              <span class="eyebrow story-tag"></span>
+              <p class="story-title"></p>
+              <p class="story-fact"></p>
+              <span class="story-more">Click the photo to see it larger</span>
             </div>
           </div>
 
@@ -163,126 +169,131 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
-          <p class="mosaic-hint"><span class="hint-hover">Hover over a photo to learn about life with sickle cell disease</span><span class="hint-touch">Tap a photo to learn about life with sickle cell disease</span></p>
-          </div>
+          <p class="collage-hint"><span class="hint-hover">Hover over a photo to learn about life with sickle cell disease</span><span class="hint-touch">Tap a photo to learn about life with sickle cell disease</span></p>
+        </div>
 
-          <!-- a: large square -->
-          <figure class="tile t-a" style="--i:1" tabindex="0">
-            <div class="tile-art" style="--art: linear-gradient(140deg, #ff8fa0 0%, #e0153f 52%, #9c0026 100%)" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3.5 21h17"/><path d="M5 21v-6.5A2.5 2.5 0 0 1 7.5 12h9a2.5 2.5 0 0 1 2.5 2.5V21"/><path d="M5 16.2c1.2.9 2.5.9 3.5 0s2.3-.9 3.5 0 2.3.9 3.5 0 2.3-.9 3.5 0"/><path d="M8 12V9.5M12 12V9.5M16 12V9.5"/><path d="M8 7.2c-.8-.6-.8-1.6 0-2.7.8 1.1.8 2.1 0 2.7zM12 7.2c-.8-.6-.8-1.6 0-2.7.8 1.1.8 2.1 0 2.7zM16 7.2c-.8-.6-.8-1.6 0-2.7.8 1.1.8 2.1 0 2.7z"/></svg>
-            </div>
-            <img class="tile-photo" src="assets/tiles/celebration.jpg" alt="A family celebrating a birthday together">
-            <figcaption>
-              <span class="tile-tag">Everyday life</span>
-              <h2 class="tile-title">Celebrating every birthday</h2>
-              <div class="tile-more"><p>In the 1970s, many children with sickle cell disease did not live to adulthood. Today, with newborn screening, vaccines and early care, more than 9 in 10 children with SCD in the U.S. reach age 18.</p></div>
-            </figcaption>
-            <span class="tile-hint" aria-hidden="true"></span>
-          </figure>
-
-          <!-- b: small, 3-D sickle cell -->
-          <figure class="tile tile-cell t-b" style="--i:2" tabindex="0">
-            <div class="cell-spin cell-sickle" role="img" aria-label="A stiff, crescent-shaped sickle red blood cell turning in 3-D"></div>
-            <figcaption>
-              <span class="tile-tag">The science</span>
-              <h2 class="tile-title">Why cells sickle</h2>
-              <div class="tile-more"><p>One small change in the hemoglobin gene makes hemoglobin clump, bending red cells into a stiff crescent, or "sickle".</p></div>
-            </figcaption>
-            <span class="tile-hint" aria-hidden="true"></span>
-          </figure>
-
-          <!-- c: small, 3-D healthy red cell -->
-          <figure class="tile tile-cell t-c" style="--i:3" tabindex="0">
-            <div class="cell-spin cell-rbc" role="img" aria-label="A healthy, round red blood cell turning in 3-D"></div>
-            <figcaption>
-              <span class="tile-tag">Healthy cells</span>
-              <h2 class="tile-title">Soft, round, flexible</h2>
-              <div class="tile-more"><p>Healthy red cells bend through tiny vessels and live about 120 days. Sickle cells last only 10 to 20 days.</p></div>
-            </figcaption>
-            <span class="tile-hint" aria-hidden="true"></span>
-          </figure>
-
-          <!-- d: tall -->
-          <figure class="tile t-d" style="--i:4" tabindex="0">
-            <div class="tile-art" style="--art: linear-gradient(165deg, #a3002c 0%, #6d001d 60%, #43000f 100%)" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8.5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1V21"/><path d="M12 10v5M9.5 12.5h5"/><path d="M10 21v-3.2h4V21"/><path d="M9 7.5V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>
-            </div>
-            <img class="tile-photo" src="assets/tiles/hospital.jpg" alt="A patient talking with a nurse in a hospital room">
-            <figcaption>
-              <span class="tile-tag">In the hospital</span>
-              <h2 class="tile-title">When a pain crisis hits</h2>
-              <div class="tile-more"><p>Pain crises are the most common reason people with SCD go to the emergency room. National guidelines call for pain medicine within an hour of arrival, yet many patients wait much longer.</p></div>
-            </figcaption>
-            <span class="tile-hint" aria-hidden="true"></span>
-          </figure>
-
-          <!-- e: wide -->
-          <figure class="tile t-e" style="--i:5" tabindex="0">
-            <div class="tile-art" style="--art: linear-gradient(120deg, #e0153f 0%, #b3002f 50%, #7a0021 100%)" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M9 2.5h6a1 1 0 0 1 1 1v8.5a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3V3.5a1 1 0 0 1 1-1z"/><path d="M8 7h3M8 10h3"/><path d="M12 15v2.5"/><path d="M12 17.5c0 2.2 1.2 3.5 3.5 3.5H19"/></svg>
-            </div>
-            <img class="tile-photo" src="assets/tiles/treatment.jpg" alt="A patient receiving treatment through an IV">
-            <figcaption>
-              <span class="tile-tag">Treatment</span>
-              <h2 class="tile-title">New ways to treat SCD</h2>
-              <div class="tile-more"><p>Hydroxyurea, approved in 1998, cuts pain crises nearly in half. In December 2023 the FDA approved the first gene therapies for sickle cell disease.</p></div>
-            </figcaption>
-            <span class="tile-hint" aria-hidden="true"></span>
-          </figure>
-
-          <!-- f: small -->
-          <figure class="tile t-f" style="--i:6" tabindex="0">
-            <div class="tile-art" style="--art: linear-gradient(140deg, #ffa494 0%, #e5485f 60%, #b8143c 100%)" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.2 14.5a2.9 2.9 0 0 0 2.8 2.6"/></svg>
-            </div>
-            <img class="tile-photo" src="assets/tiles/home-care.jpg" alt="A young person resting at home with a glass of water">
-            <figcaption>
-              <span class="tile-tag">Self-care</span>
-              <h2 class="tile-title">Care starts at home</h2>
-              <div class="tile-more"><p>Water, warmth and rest help. Dehydration, cold and stress can all trigger a pain crisis.</p></div>
-            </figcaption>
-            <span class="tile-hint" aria-hidden="true"></span>
-          </figure>
-
-          <!-- g: wide (real photo) -->
-          <figure class="tile t-g" style="--i:7" tabindex="0">
-            <img class="tile-photo" src="assets/gallery/group-2.jpg" style="object-position: center 18%" alt="Lab members with guests in front of a Sickle Cell Association of New Jersey banner">
-            <figcaption>
-              <span class="tile-tag">Community</span>
-              <h2 class="tile-title">Stronger together</h2>
-              <div class="tile-more"><p>Patient groups like the Sickle Cell Association of New Jersey help families find care, support and a voice.</p></div>
-            </figcaption>
-            <span class="tile-hint" aria-hidden="true"></span>
-          </figure>
-
-          <!-- h: small -->
-          <figure class="tile t-h" style="--i:8" tabindex="0">
-            <div class="tile-art" style="--art: linear-gradient(140deg, #ffbf7a 0%, #f2665a 55%, #d0213f 100%)" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
-            </div>
-            <img class="tile-photo" src="assets/tiles/everyday.jpg" alt="Friends laughing together outdoors">
-            <figcaption>
-              <span class="tile-tag">Living with pain</span>
-              <h2 class="tile-title">Pain you can't see</h2>
-              <div class="tile-more"><p>Much SCD pain is invisible. Believing a person's pain is the first step to treating it well.</p></div>
-            </figcaption>
-            <span class="tile-hint" aria-hidden="true"></span>
-          </figure>
-
-          <!-- i: small (real photo) -->
-          <figure class="tile t-i" style="--i:9" tabindex="0">
-            <img class="tile-photo" src="assets/gallery/group-1.jpg" style="object-position: center 40%" alt="Powell-Roach Lab members on a rooftop with the New York City skyline behind them">
-            <figcaption>
-              <span class="tile-tag">Our lab</span>
-              <h2 class="tile-title">Research with heart</h2>
-              <div class="tile-more"><p>We study how people with SCD experience pain, to make care faster, fairer and kinder.</p></div>
-            </figcaption>
-            <span class="tile-hint" aria-hidden="true"></span>
-          </figure>
-
+        <div class="collage" role="group" aria-label="Life with sickle cell disease, in photos">
+          <button class="ctile" type="button" style="--x:3.1%;--y:4.5%;--w:14.1%;--h:22.3%;--ar:1.15;--d:5;--i:0"
+            data-full="assets/tiles/living.webp" data-tag="Living fully" data-title="Love, work and family" data-fact="Most adults with sickle cell disease study, work, travel and raise families. Steady care and support help make that possible." data-alt="A smiling couple facing each other outdoors in a park" data-credit="Bill Branson, National Cancer Institute (public domain)"
+            aria-label="Love, work and family (Living fully). Open photo and fact.">
+            <img src="assets/tiles/living-sm.webp" alt="" style="object-position:50% 30%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Living fully</span>
+          </button>
+          <button class="ctile" type="button" style="--x:19.8%;--y:6%;--w:13.4%;--h:30.3%;--ar:0.81;--d:9;--i:1"
+            data-full="assets/tiles/newborn.webp" data-tag="Diagnosis" data-title="Found at birth" data-fact="Every U.S. state screens newborns for sickle cell disease. Early diagnosis means early care, such as daily penicillin to protect young children from serious infections." data-alt="A newborn baby yawning, wrapped in a hospital blanket" data-credit="Tim Bish, via Unsplash (CC0)"
+            aria-label="Found at birth (Diagnosis). Open photo and fact.">
+            <img src="assets/tiles/newborn-sm.webp" alt="" style="object-position:55% 50%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Diagnosis</span>
+          </button>
+          <button class="ctile" type="button" style="--x:34.6%;--y:9.1%;--w:11%;--h:35.5%;--ar:0.57;--d:4;--i:2"
+            data-full="assets/tiles/iv-drip.webp" data-tag="In the hospital" data-title="When a pain crisis hits" data-fact="Pain crises are the most common reason people with sickle cell disease go to the emergency room. Guidelines call for pain medicine within an hour of arrival, yet many patients wait much longer." data-alt="An intravenous drip chamber in a hospital, with care staff blurred behind it" data-credit="Staff Sgt. Madeline Herzog, U.S. Air Force (public domain)"
+            aria-label="When a pain crisis hits (In the hospital). Open photo and fact.">
+            <img src="assets/tiles/iv-drip-sm.webp" alt="" style="object-position:36% 50%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">In the hospital</span>
+          </button>
+          <button class="ctile" type="button" style="--x:47.2%;--y:9.6%;--w:13.2%;--h:24.5%;--ar:0.99;--d:11;--i:3"
+            data-full="assets/tiles/checkup.webp" data-tag="Regular care" data-title="Checkups that prevent harm" data-fact="Regular visits catch problems early. Yearly ultrasound screening of children’s brain arteries, with treatment when needed, has greatly lowered the risk of stroke." data-alt="A doctor taking a patient’s blood pressure in a clinic" data-credit="Bill Branson, National Cancer Institute (public domain)"
+            aria-label="Checkups that prevent harm (Regular care). Open photo and fact.">
+            <img src="assets/tiles/checkup-sm.webp" alt="" style="object-position:50% 30%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Regular care</span>
+          </button>
+          <button class="ctile" type="button" style="--x:62.1%;--y:0%;--w:19%;--h:33.3%;--ar:1.04;--d:7;--i:4"
+            data-full="assets/tiles/birthday.webp" data-tag="Celebrating" data-title="Every birthday counts" data-fact="In the 1970s, many children with sickle cell disease did not live to adulthood. Today, with newborn screening, vaccines and early care, more than 9 in 10 children with SCD in the U.S. reach age 18." data-alt="A birthday cake glowing with lit candles being carried to a young woman" data-credit="Sergei Solovev, via Unsplash (CC0)"
+            aria-label="Every birthday counts (Celebrating). Open photo and fact.">
+            <img src="assets/tiles/birthday-sm.webp" alt="" style="object-position:42% 50%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Celebrating</span>
+          </button>
+          <button class="ctile" type="button" style="--x:0%;--y:30.4%;--w:14.4%;--h:36.8%;--ar:0.71;--d:8;--i:5"
+            data-full="assets/tiles/family-smile.webp" data-tag="Family" data-title="Passed down, shared together" data-fact="Sickle cell disease is inherited. When both parents carry the sickle cell trait, each child has a 1 in 4 chance of having the disease." data-alt="A mother and her young daughter smiling cheek to cheek" data-credit="Bill Branson, National Cancer Institute (public domain)"
+            aria-label="Passed down, shared together (Family). Open photo and fact.">
+            <img src="assets/tiles/family-smile-sm.webp" alt="" style="object-position:45% 40%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Family</span>
+          </button>
+          <button class="ctile" type="button" style="--x:16%;--y:38.8%;--w:17%;--h:57.6%;--ar:0.54;--d:3;--i:6"
+            data-full="assets/tiles/joy.webp" data-tag="Living with pain" data-title="Pain you can’t see" data-fact="Much of the pain of sickle cell disease is invisible to others. Believing people when they describe their pain is the first step to treating it well." data-alt="A young woman wearing a crown of red and pink flowers, laughing" data-credit="Autumn Goodman, via Unsplash (CC0)"
+            aria-label="Pain you can’t see (Living with pain). Open photo and fact.">
+            <img src="assets/tiles/joy-sm.webp" alt="" style="object-position:52% 35%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Living with pain</span>
+          </button>
+          <button class="ctile" type="button" style="--x:34.6%;--y:47.5%;--w:11.5%;--h:41.7%;--ar:0.5;--d:10;--i:7"
+            data-full="assets/tiles/blood-smear.webp" data-tag="The science" data-title="Why cells sickle" data-fact="Under the microscope, sickled red cells look like crescents. One change in the hemoglobin gene makes them stiff and sticky, so they block small blood vessels." data-alt="A stained blood smear under the microscope showing crescent-shaped sickle cells among round red cells" data-credit="Ed Uthman, <a href=&quot;https://creativecommons.org/licenses/by/2.0/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>CC BY 2.0</a>"
+            aria-label="Why cells sickle (The science). Open photo and fact.">
+            <img src="assets/tiles/blood-smear-sm.webp" alt="" style="object-position:50% 50%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">The science</span>
+          </button>
+          <button class="ctile" type="button" style="--x:47.8%;--y:36.1%;--w:20%;--h:27.9%;--ar:1.31;--d:6;--i:8"
+            data-full="assets/tiles/care-team.webp" data-tag="Growing up" data-title="From pediatric to adult care" data-fact="Moving from children’s to adult care is a hard step for many teens with sickle cell disease. Planning ahead with family and doctors helps avoid gaps in care." data-alt="A teenager and her mother smiling as a doctor goes over notes with them" data-credit="Rhoda Baer, National Cancer Institute (public domain)"
+            aria-label="From pediatric to adult care (Growing up). Open photo and fact.">
+            <img src="assets/tiles/care-team-sm.webp" alt="" style="object-position:50% 35%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Growing up</span>
+          </button>
+          <button class="ctile" type="button" style="--x:69.5%;--y:36.8%;--w:30.5%;--h:27.2%;--ar:2.05;--d:9;--i:9"
+            data-full="assets/tiles/history-1995.webp" data-tag="History" data-title="A turning point in 1995" data-fact="In 1995, NIH researchers announced that hydroxyurea cut pain crises nearly in half, the first medicine shown to prevent them." data-alt="Black-and-white photo of four researchers at a press table announcing the hydroxyurea study results in 1995" data-credit="National Institutes of Health, NIH Record, Feb. 14, 1995 (public domain)"
+            aria-label="A turning point in 1995 (History). Open photo and fact.">
+            <img src="assets/tiles/history-1995-sm.webp" alt="" style="object-position:50% 45%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">History</span>
+          </button>
+          <button class="ctile" type="button" style="--x:2%;--y:71.2%;--w:12.4%;--h:28.8%;--ar:0.79;--d:5;--i:10"
+            data-full="assets/tiles/genetics.webp" data-tag="Research" data-title="From genes to cures" data-fact="Decades of genetics research led to the first gene therapies for sickle cell disease, approved by the FDA in December 2023." data-alt="A scientist showing a student how to load a DNA gel in a lab" data-credit="John Crawford, National Cancer Institute (public domain)"
+            aria-label="From genes to cures (Research). Open photo and fact.">
+            <img src="assets/tiles/genetics-sm.webp" alt="" style="object-position:30% 40%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Research</span>
+          </button>
+          <button class="ctile" type="button" style="--x:47.7%;--y:66.8%;--w:13%;--h:30.8%;--ar:0.77;--d:12;--i:11"
+            data-full="assets/tiles/home.webp" data-tag="Self-care" data-title="Care starts at home" data-fact="Water, warmth and rest help. Dehydration, cold and stress can all trigger a pain crisis." data-alt="A family playing a board game together in their living room" data-credit="Bill Branson, National Cancer Institute (public domain)"
+            aria-label="Care starts at home (Self-care). Open photo and fact.">
+            <img src="assets/tiles/home-sm.webp" alt="" style="object-position:62% 50%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Self-care</span>
+          </button>
+          <button class="ctile" type="button" style="--x:63.2%;--y:67%;--w:33.4%;--h:30.6%;--ar:1.99;--d:4;--i:12"
+            data-full="assets/gallery/group-2.jpg" data-tag="Community" data-title="Stronger together" data-fact="Patient groups like the Sickle Cell Association of New Jersey help families find care, support and a voice." data-alt="Powell-Roach Lab members with guests in front of a Sickle Cell Association of New Jersey banner" data-credit="Powell-Roach Lab"
+            aria-label="Stronger together (Community). Open photo and fact.">
+            <img src="assets/gallery/group-2.jpg" alt="" style="object-position:50% 16%" decoding="async">
+            <span class="ctile-tag" aria-hidden="true">Community</span>
+          </button>
         </div>
       </div>
+
+      <div class="container collage-foot">
+        <details class="photo-credits">
+          <summary>Photos are illustrative and do not show specific patients · Photo credits</summary>
+          <ul>
+            <li><strong>Love, work and family:</strong> Bill Branson, National Cancer Institute (public domain)</li>
+            <li><strong>Found at birth:</strong> Tim Bish, via Unsplash (CC0)</li>
+            <li><strong>When a pain crisis hits:</strong> Staff Sgt. Madeline Herzog, U.S. Air Force (public domain)</li>
+            <li><strong>Checkups that prevent harm:</strong> Bill Branson, National Cancer Institute (public domain)</li>
+            <li><strong>Every birthday counts:</strong> Sergei Solovev, via Unsplash (CC0)</li>
+            <li><strong>Passed down, shared together:</strong> Bill Branson, National Cancer Institute (public domain)</li>
+            <li><strong>Pain you can’t see:</strong> Autumn Goodman, via Unsplash (CC0)</li>
+            <li><strong>Why cells sickle:</strong> Ed Uthman, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li>
+            <li><strong>From pediatric to adult care:</strong> Rhoda Baer, National Cancer Institute (public domain)</li>
+            <li><strong>A turning point in 1995:</strong> National Institutes of Health, NIH Record, Feb. 14, 1995 (public domain)</li>
+            <li><strong>From genes to cures:</strong> John Crawford, National Cancer Institute (public domain)</li>
+            <li><strong>Care starts at home:</strong> Bill Branson, National Cancer Institute (public domain)</li>
+            <li><strong>Stronger together:</strong> Powell-Roach Lab</li>
+          </ul>
+        </details>
+      </div>
     </section>
+
+    <!-- Enlarged photo + story (opened by clicking a collage photo) -->
+    <dialog class="lightbox" aria-labelledby="lb-title">
+      <div class="lb-card">
+        <figure class="lb-figure"><img class="lb-img" src="" alt=""></figure>
+        <div class="lb-text">
+          <span class="eyebrow lb-tag"></span>
+          <h2 class="lb-title" id="lb-title"></h2>
+          <p class="lb-fact"></p>
+          <p class="lb-credit"></p>
+          <div class="lb-nav">
+            <button class="lb-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <span class="lb-count" aria-live="polite"></span>
+            <button class="lb-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <button class="lb-close" type="button" aria-label="Close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </dialog>
 
     <!-- ===== Group photo slider (full width) =====
          Photos: assets/gallery/group-1.jpg … group-3.jpg.
@@ -527,6 +538,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
 
-  <script src="js/main.js?v=20261201"></script>
+  <script src="js/main.js?v=20261201b"></script>
 </body>
 </html>

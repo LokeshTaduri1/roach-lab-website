@@ -6,7 +6,7 @@ It is a static site written in plain HTML, CSS and JavaScript, with no build ste
 ## Structure
 
 ```
-index.html          Home: photo-mosaic hero, about, research areas, SCD facts, news, call to action
+index.html          Home: photo-collage hero, about, research areas, SCD facts, news, call to action
 research.html       Research areas and methods
 team.html           PI profile and lab members (filterable, with bio popups)
 publications.html   Searchable and filterable publication list
@@ -17,8 +17,8 @@ css/styles.css      All styles; brand colors are at the top in :root
 js/main.js          Navigation, carousel, counters, filters, modal, form validation
 js/bloodflow.js     Former animated blood-flow hero (no longer loaded; kept so it can be brought back)
 js/publications-data.js   Publication entries from PubMed (edit this to update the list)
-assets/cells/       Pre-rendered 3-D blood-cell sprites (spinning cells in the mosaic; rebuild with tools/build-sprites.*)
-assets/tiles/       Photos for the home page mosaic tiles (see ADD-TILE-PHOTOS-HERE.txt)
+assets/cells/       Pre-rendered 3-D blood-cell sprites (used by the former blood-flow hero; rebuild with tools/build-sprites.*)
+assets/tiles/       Photos for the home page collage, with sources and licences (see ADD-TILE-PHOTOS-HERE.txt)
 assets/logo.svg     Lab logo mark (header, footer, page watermarks)
 assets/rutgers-favicon.ico, rutgers-icon.png   Official Rutgers "R" icon from rutgers.edu, used as the browser-tab / home-screen icon
 assets/logo-full.png      Logo + wordmark (transparent PNG) for slides and posters
@@ -41,13 +41,13 @@ assets/logo-full-dark.png Same, for dark backgrounds
 
 The header and footer are repeated in each HTML file, so a change to one has to be copied into all seven (including `join.html` and `404.html`).
 
-## Home page mosaic
+## Home page collage
 
-The top of the home page is a mosaic of tiles of different sizes that together form one rectangle. Hovering over a tile (or tapping it on a phone) shows a short fact about sickle cell disease.
+The top of the home page is a gallery wall of 13 photos in uneven, staggered tiles (traced from the lab's hand-drawn sketch). Hovering over a photo swaps the headline for that photo's story; clicking (or tapping) it opens a large view with the full photo, the story, the photo credit and previous / next buttons. On phones the wall becomes three staggered columns.
 
-- **Photos:** put them in `assets/tiles/` using the names listed in `assets/tiles/ADD-TILE-PHOTOS-HERE.txt`. A tile without its photo shows a coloured illustrated panel instead.
-- **Text:** each tile is a `<figure class="tile">` in `index.html`; edit its tag, title and fact (`tile-more`) there.
-- **Layout:** `grid-template-areas` under `.mosaic` in `css/styles.css` (one set for computers, tablets and phones). Each string is a row; a letter repeated across cells makes a bigger tile, and every tile must be a rectangle.
+- **Text and photos:** each photo is a `<button class="ctile">` in `index.html`. Its `data-tag`, `data-title`, `data-fact`, `data-alt` and `data-credit` hold the words shown for it.
+- **Position and size:** `--x`, `--y`, `--w`, `--h` in the tile's `style` (percent of the collage); `--ar` is its shape on phones; `--d` is how far it drifts when the mouse moves.
+- **Photos and credits:** `assets/tiles/` (two sizes per photo). Sources and licences are in `assets/tiles/ADD-TILE-PHOTOS-HERE.txt` and in the "Photo credits" list under the collage; keep them in step. The blood-smear photo is CC BY 2.0, so its credit must stay.
 
 ## Group photos
 
