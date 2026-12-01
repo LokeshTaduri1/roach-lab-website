@@ -162,27 +162,56 @@
     reveals.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  /* ---------- Hero carousel ---------- */
+  /* ---------- Hero: combined carousel (headline messages + photo stories) ----------
+     One set of arrows, dots and autoplay steps through the headline messages, then
+     through every photo in the collage: each photo is highlighted and its story is
+     shown in the text column. Hovering a photo shows its story right away; clicking
+     it opens it large in the lightbox. */
   var hero = $(".hero");
   if (hero) {
     var slides = $$(".slide", hero);
+    var collage = $(".collage", hero);
+    var ctiles = collage ? $$(".ctile", collage) : [];
+    var copy = $(".hero-copy", hero);
+    var storyTag = $(".story-tag", hero), storyTitle = $(".story-title", hero), storyFact = $(".story-fact", hero);
     var dotsWrap = $(".dots", hero);
     var DELAY = 7000;
-    var idx = 0, timer = null;
+    var total = slides.length + ctiles.length;
+    var idx = 0, timer = null, hoverTile = null, hoverTimer = null;
     hero.style.setProperty("--slide-ms", DELAY + "ms");
 
-    var dots = slides.map(function (_, i) {
+    var go, restart;
+    var dots = [];
+    for (var k = 0; k < total; k++) (function (i) {
+      var isPhoto = i >= slides.length;
       var b = document.createElement("button");
-      b.className = "dot";
+      b.className = "dot" + (isPhoto ? " dot-photo" : "") + (i === slides.length ? " dot-first-photo" : "");
       b.type = "button";
-      b.setAttribute("aria-label", "Show slide " + (i + 1));
+      b.setAttribute("aria-label", isPhoto ? "Show photo: " + ctiles[i - slides.length].dataset.title : "Show message " + (i + 1));
       b.addEventListener("click", function () { go(i); restart(); });
       dotsWrap.appendChild(b);
-      return b;
-    });
+      dots.push(b);
+    })(k);
 
-    var go = function (n) {
-      idx = (n + slides.length) % slides.length;
+    // show a photo's story (or the headline when tile is null)
+    var showStory = function (tile) {
+      ctiles.forEach(function (t) { t.classList.toggle("is-active", t === tile); });
+      if (collage) collage.classList.toggle("has-active", !!tile);
+      if (!copy || !storyTitle) return;
+      if (tile) {
+        storyTag.textContent = tile.dataset.tag;
+        storyTitle.textContent = tile.dataset.title;
+        storyFact.textContent = tile.dataset.fact;
+      }
+      copy.classList.toggle("show-story", !!tile);
+    };
+    // a hovered photo wins; otherwise show whatever the carousel is on
+    var render = function () {
+      showStory(hoverTile || (idx >= slides.length ? ctiles[idx - slides.length] : null));
+    };
+
+    go = function (n) {
+      idx = (n + total) % total;
       slides.forEach(function (s, i) {
         var on = i === idx;
         s.classList.toggle("active", on);
@@ -194,8 +223,9 @@
         if (i === idx) { void d.offsetWidth; d.classList.add("active"); }
         d.setAttribute("aria-current", i === idx ? "true" : "false");
       });
+      render();
     };
-    var restart = function () {
+    restart = function () {
       clearInterval(timer);
       if (!reduceMotion) timer = setInterval(function () { if (!hero.classList.contains("paused")) go(idx + 1); }, DELAY);
     };
@@ -208,13 +238,14 @@
     hero.addEventListener("focusin", function () { hero.classList.add("paused"); });
     hero.addEventListener("focusout", function () { hero.classList.remove("paused"); });
     hero.addEventListener("keydown", function (e) {
+      if (e.target.closest && e.target.closest(".ctile")) return; // arrow keys on a photo are left alone
       if (e.key === "ArrowLeft") { go(idx - 1); restart(); }
       if (e.key === "ArrowRight") { go(idx + 1); restart(); }
     });
 
-    // touch swipe (on the text only, so dragging over the animation doesn't change slides)
+    // touch swipe on the text
     var startX = null;
-    var swipeArea = $(".slides", hero) || hero;
+    var swipeArea = $(".copy-stack", hero) || $(".slides", hero) || hero;
     swipeArea.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
     swipeArea.addEventListener("touchend", function (e) {
       if (startX === null) return;
@@ -223,41 +254,7 @@
       startX = null;
     });
 
-    go(0);
-    restart();
-  }
-
-  /* ---------- Hero photo collage ----------
-     Hover a photo: the text column shows its story. Click / tap: opens it large in the lightbox. */
-  var collage = $(".collage");
-  if (collage) {
-    var ctiles = $$(".ctile", collage);
-    var copy = $(".hero-copy");
-    var storyTag = $(".story-tag"), storyTitle = $(".story-title"), storyFact = $(".story-fact");
-    var clearTimer = null;
-
-    var activate = function (tile) {
-      clearTimeout(clearTimer);
-      ctiles.forEach(function (t) { t.classList.toggle("is-active", t === tile); });
-      collage.classList.add("has-active");
-      if (copy && storyTitle) {
-        storyTag.textContent = tile.dataset.tag;
-        storyTitle.textContent = tile.dataset.title;
-        storyFact.textContent = tile.dataset.fact;
-        copy.classList.add("show-story");
-      }
-    };
-    // short delay so moving between neighbouring photos doesn't flash the headline back
-    var deactivate = function () {
-      clearTimeout(clearTimer);
-      clearTimer = setTimeout(function () {
-        ctiles.forEach(function (t) { t.classList.remove("is-active"); });
-        collage.classList.remove("has-active");
-        if (copy) copy.classList.remove("show-story");
-      }, 160);
-    };
-
-    // lightbox (enlarged photo + story, with previous / next)
+    // lightbox (enlarged photo + story, with its own previous / next)
     var lb = $(".lightbox"), lbIdx = 0;
     var fillLightbox = function (i) {
       lbIdx = (i + ctiles.length) % ctiles.length;
@@ -269,14 +266,15 @@
       $(".lb-fact", lb).textContent = t.dataset.fact;
       $(".lb-credit", lb).innerHTML = t.dataset.credit; // our own markup (may hold a licence link)
       $(".lb-count", lb).textContent = (lbIdx + 1) + " / " + ctiles.length;
-      var next = new Image(); next.src = ctiles[(lbIdx + 1) % ctiles.length].dataset.full; // preload the next one
+      var nextImg = new Image(); nextImg.src = ctiles[(lbIdx + 1) % ctiles.length].dataset.full; // preload the next one
     };
     var openLightbox = function (i) {
       if (!lb || typeof lb.showModal !== "function") return;
       fillLightbox(i);
+      hero.classList.add("paused");
       lb.showModal();
     };
-    if (lb) {
+    if (lb && ctiles.length) {
       $(".lb-close", lb).addEventListener("click", function () { lb.close(); });
       $(".lb-prev", lb).addEventListener("click", function () { fillLightbox(lbIdx - 1); });
       $(".lb-next", lb).addEventListener("click", function () { fillLightbox(lbIdx + 1); });
@@ -285,15 +283,22 @@
         if (e.key === "ArrowLeft") fillLightbox(lbIdx - 1);
         if (e.key === "ArrowRight") fillLightbox(lbIdx + 1);
       });
+      lb.addEventListener("close", function () { if (!hero.matches(":hover")) hero.classList.remove("paused"); });
     }
 
     ctiles.forEach(function (tile, i) {
-      tile.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") activate(tile); });
-      tile.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") deactivate(); });
-      tile.addEventListener("focus", function () { if (tile.matches(":focus-visible")) activate(tile); });
-      tile.addEventListener("blur", deactivate);
+      var enter = function () { clearTimeout(hoverTimer); hoverTile = tile; render(); };
+      // short delay so moving between neighbouring photos doesn't flash back
+      var leave = function () { clearTimeout(hoverTimer); hoverTimer = setTimeout(function () { hoverTile = null; render(); }, 160); };
+      tile.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") enter(); });
+      tile.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") leave(); });
+      tile.addEventListener("focus", function () { if (tile.matches(":focus-visible")) enter(); });
+      tile.addEventListener("blur", leave);
       tile.addEventListener("click", function () { openLightbox(i); });
     });
+
+    go(0);
+    restart();
   }
 
   /* ---------- Photo icon (shared by slider + banner placeholders) ---------- */

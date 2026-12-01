@@ -45,6 +45,7 @@ The header and footer are repeated in each HTML file, so a change to one has to 
 
 The top of the home page is a gallery wall of 13 photos in uneven, staggered tiles (traced from the lab's hand-drawn sketch). Hovering over a photo swaps the headline for that photo's story; clicking (or tapping) it opens a large view with the full photo, the story, the photo credit and previous / next buttons. On phones the wall becomes three staggered columns.
 
+- **Combined arrows:** the ‹ › arrows, the dots and the autoplay step through the 3 headline messages and then every photo (long dots = messages, short dots = photos). On a photo, that photo is highlighted and its story shows on the left. Code: "Hero: combined carousel" in `js/main.js`.
 - **Text and photos:** each photo is a `<button class="ctile">` in `index.html`. Its `data-tag`, `data-title`, `data-fact`, `data-alt` and `data-credit` hold the words shown for it.
 - **Position and size:** `--x`, `--y`, `--w`, `--h` in the tile's `style` (percent of the collage) and `--ar` is its shape on phones.
 - **Photos and credits:** `assets/tiles/` (two sizes per photo). Sources and licences are in `assets/tiles/ADD-TILE-PHOTOS-HERE.txt` and in the "Photo credits" list under the collage; keep them in step. The blood-smear photo is CC BY 2.0, so its credit must stay.
