@@ -228,8 +228,7 @@
   }
 
   /* ---------- Hero photo collage ----------
-     Hover a photo: the text column shows its story. Click / tap: opens it large in the lightbox.
-     Moving the mouse over the hero drifts each photo slightly (how far: its --d). */
+     Hover a photo: the text column shows its story. Click / tap: opens it large in the lightbox. */
   var collage = $(".collage");
   if (collage) {
     var ctiles = $$(".ctile", collage);
@@ -295,31 +294,6 @@
       tile.addEventListener("blur", deactivate);
       tile.addEventListener("click", function () { openLightbox(i); });
     });
-
-    // gentle depth: photos drift with the mouse, each by its own amount
-    var collageHero = $(".collage-hero");
-    if (collageHero && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      var depths = ctiles.map(function (t) { return parseFloat(t.style.getPropertyValue("--d")) || 5; });
-      var mx = 0, my = 0, raf = 0;
-      var drift = function () {
-        raf = 0;
-        ctiles.forEach(function (t, i) {
-          t.style.setProperty("--px", (-mx * depths[i]).toFixed(1) + "px");
-          t.style.setProperty("--py", (-my * depths[i] * 0.8).toFixed(1) + "px");
-        });
-      };
-      collageHero.addEventListener("pointermove", function (e) {
-        if (e.pointerType !== "mouse") return;
-        var r = collage.getBoundingClientRect();
-        mx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
-        my = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
-        if (!raf) raf = requestAnimationFrame(drift);
-      });
-      collageHero.addEventListener("pointerleave", function () {
-        mx = my = 0;
-        if (!raf) raf = requestAnimationFrame(drift);
-      });
-    }
   }
 
   /* ---------- Photo icon (shared by slider + banner placeholders) ---------- */
