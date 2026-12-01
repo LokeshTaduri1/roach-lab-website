@@ -362,6 +362,176 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .hero.paused .dot.active::after { animation-play-state: paused; }
 @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* =========================================================
+   Home hero: photo mosaic
+   One solid rectangle divided into tiles of different sizes.
+   Each grid-template-areas string below is one row; a letter
+   repeated across cells makes a bigger tile (it must form a
+   rectangle). Tiles: hd = headline, a … i = photo tiles.
+   ========================================================= */
+.mosaic-hero { display: block; min-height: 0; padding: clamp(14px, 2vw, 26px) 0 clamp(24px, 3vw, 40px); }
+.mosaic-wrap { max-width: 1400px; }
+.mosaic {
+  --row: clamp(140px, calc((100vh - 330px) / 4), 184px);
+  display: grid; gap: clamp(8px, 1vw, 12px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(var(--row), auto));
+  grid-template-areas:
+    "hd hd hd a a b"
+    "hd hd hd a a c"
+    "hd hd hd d e e"
+    "f  g  g  d h i";
+}
+.t-hd { grid-area: hd; } .t-a { grid-area: a; } .t-b { grid-area: b; } .t-c { grid-area: c; } .t-d { grid-area: d; }
+.t-e { grid-area: e; } .t-f { grid-area: f; } .t-g { grid-area: g; } .t-h { grid-area: h; } .t-i { grid-area: i; }
+
+.tile {
+  position: relative; margin: 0; overflow: hidden; isolation: isolate; border-radius: 18px;
+  background: #2b1216; color: #fff; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(60,0,16,.08), 0 10px 26px rgba(60,0,16,.09);
+  animation: tile-in .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 65ms + 60ms);
+  transition: filter .5s var(--ease), box-shadow .4s var(--ease);
+}
+@keyframes tile-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.tile:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--scarlet); }
+
+/* photo, or the illustrated panel shown until a photo is added */
+.tile-photo {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .6s, transform 1.4s var(--ease), filter .6s;
+}
+.tile.has-photo .tile-photo, .no-js .tile-photo { opacity: 1; }
+.tile.has-photo .tile-art { display: none; }
+.tile-art { position: absolute; inset: 0; z-index: 0; background: var(--art, linear-gradient(135deg, #e0153f, #8a0024)); }
+.tile-art::before {
+  content: ""; position: absolute; inset: 0; opacity: .55;
+  background:
+    radial-gradient(circle at 14% 82%, rgba(255,255,255,.16) 0 34px, transparent 35px),
+    radial-gradient(circle at 96% 6%, rgba(255,255,255,.13) 0 58px, transparent 59px),
+    radial-gradient(circle at 62% 118%, rgba(255,255,255,.10) 0 78px, transparent 79px),
+    radial-gradient(rgba(255,255,255,.24) 1px, transparent 1.6px) 0 0 / 14px 14px;
+}
+.tile-art svg {
+  position: absolute; top: 13%; right: 9%; height: 44%; width: auto; aspect-ratio: 1;
+  fill: none; stroke: rgba(255,255,255,.92); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.18)); transition: transform 1s var(--ease), opacity .5s;
+}
+
+/* dark-field panel with a 3-D cell turning (frames from assets/cells/*.webp, 128px each) */
+.tile-cell { background: radial-gradient(120% 95% at 50% 32%, #3f1922 0%, #1e0b10 58%, #120709 100%); }
+.cell-spin {
+  position: absolute; left: 50%; top: 40%; z-index: 0; width: 128px; height: 128px;
+  transform: translate(-50%, -50%) scale(var(--cell-scale, .92)); background-repeat: no-repeat;
+  filter: drop-shadow(0 10px 22px rgba(255,40,80,.22)); transition: transform .8s var(--ease);
+}
+.cell-rbc { background-image: url("../assets/cells/rbc.webp"); background-size: 1024px 512px; animation: cell-x8 .75s steps(8) infinite, cell-y4 3s steps(4) infinite; }
+.cell-sickle { background-image: url("../assets/cells/sickle.webp"); background-size: 1536px 640px; animation: cell-x12 1.7s steps(12) infinite; }
+@keyframes cell-x8 { from { background-position-x: 0; } to { background-position-x: -1024px; } }
+@keyframes cell-y4 { from { background-position-y: 0; } to { background-position-y: -512px; } }
+@keyframes cell-x12 { from { background-position-x: 0; } to { background-position-x: -1536px; } }
+
+/* readable bottom shade, and the scarlet tint shown with the fact */
+.tile::before, .tile::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .5s var(--ease); }
+.tile::before { background: linear-gradient(180deg, rgba(20,4,8,0) 36%, rgba(20,4,8,.74) 100%); }
+.tile::after { opacity: 0; background: linear-gradient(180deg, rgba(130,0,34,.5) 0%, rgba(58,0,16,.93) 72%); }
+.tile-glow {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.16), transparent 62%);
+}
+
+.tile figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: clamp(12px, 1.3vw, 18px); pointer-events: none; }
+.tile-tag { display: block; font-size: .64rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(255,255,255,.82); margin-bottom: 4px; }
+.tile-title { font-family: var(--font-serif); font-size: clamp(1rem, 1.2vw, 1.18rem); line-height: 1.2; color: #fff; margin: 0; text-shadow: 0 1px 12px rgba(0,0,0,.3); }
+.t-a .tile-title { font-size: clamp(1.25rem, 1.8vw, 1.6rem); }
+.tile-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+.tile-more > p {
+  overflow: hidden; margin: 0; font-size: clamp(.78rem, .86vw, .9rem); line-height: 1.45; color: rgba(255,255,255,.94);
+  opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .5s var(--ease), padding .5s var(--ease);
+}
+.t-a .tile-more > p { font-size: clamp(.86rem, 1vw, 1rem); max-width: 34em; }
+
+.tile-hint {
+  position: absolute; top: 10px; right: 10px; z-index: 3; width: 28px; height: 28px; border-radius: 50%;
+  color: #fff; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: transform .45s var(--ease), background .3s, color .3s;
+}
+.tile-hint::before, .tile-hint::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 2px; border-radius: 2px;
+  background: currentColor; transform: translate(-50%, -50%);
+}
+.tile-hint::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+/* open: hovered (mouse), tapped (touch) or focused (keyboard) */
+.tile.is-open::after, .tile:focus-visible::after { opacity: 1; }
+.tile.is-open .tile-glow { opacity: 1; }
+.tile.is-open .tile-more, .tile:focus-visible .tile-more { grid-template-rows: 1fr; }
+.tile.is-open .tile-more > p, .tile:focus-visible .tile-more > p { opacity: 1; transform: none; padding-top: 8px; transition-delay: .08s; }
+.tile.is-open .tile-photo, .tile:focus-visible .tile-photo { transform: scale(1.07); }
+.tile.is-open .tile-art svg, .tile:focus-visible .tile-art svg { transform: translate(10%, -14%) scale(.78) rotate(-8deg); opacity: .45; }
+.tile.is-open .cell-spin, .tile:focus-visible .cell-spin { transform: translate(-50%, -82%) scale(calc(var(--cell-scale, .92) * .72)); }
+.tile.is-open .tile-hint, .tile:focus-visible .tile-hint { transform: rotate(135deg); background: #fff; color: var(--scarlet); }
+.mosaic.has-open .tile:not(.is-open):not(.tile-intro) { filter: saturate(.5) brightness(.8); }
+.mosaic:has(.tile:focus-visible) .tile:not(:focus-visible):not(.tile-intro) { filter: saturate(.5) brightness(.8); }
+
+/* headline tile */
+.tile-intro {
+  cursor: default; color: var(--ink); border: 1px solid #f4dde3; box-shadow: none;
+  background: radial-gradient(440px 320px at 100% 0%, #ffe1e8 0%, transparent 70%), linear-gradient(160deg, #ffffff 0%, #fff6f8 100%);
+  display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 2.8vw, 42px);
+}
+.tile-intro::before, .tile-intro::after { content: none; }
+.tile-intro .eyebrow { margin-bottom: 14px; }
+.tile-intro h1 { font-size: clamp(1.9rem, 3vw, 2.8rem); margin-bottom: 14px; }
+.tile-intro p.lead { font-size: clamp(1rem, 1.3vw, 1.12rem); }
+.tile-intro .hero-actions { margin-top: 22px; }
+.tile-intro .slides { display: grid; min-height: 0; max-width: 560px; }
+.tile-intro .slide, .tile-intro .slide.active { grid-area: 1 / 1; position: relative; inset: auto; }
+.tile-intro .carousel-controls { margin-top: 22px; }
+.mosaic-hint { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: .85rem; color: var(--muted); }
+.mosaic-hint::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--scarlet);
+  animation: hint-pulse 2.2s ease-out infinite;
+}
+@keyframes hint-pulse { 0% { box-shadow: 0 0 0 0 rgba(204,0,51,.45); } 70%, 100% { box-shadow: 0 0 0 9px rgba(204,0,51,0); } }
+.hint-touch { display: none; }
+@media (hover: none) { .hint-hover { display: none; } .hint-touch { display: inline; } }
+
+/* tablets: headline on top, then 4 columns */
+@media (max-width: 1000px) {
+  .mosaic {
+    --row: clamp(150px, 23vw, 210px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto repeat(4, var(--row));
+    grid-template-areas:
+      "hd hd hd hd"
+      "a  a  b  d"
+      "a  a  c  d"
+      "e  e  g  g"
+      "f  h  i  i";
+  }
+}
+/* phones: 2 columns */
+@media (max-width: 640px) {
+  .mosaic {
+    --row: 44vw;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(8, var(--row));
+    grid-template-areas:
+      "hd hd"
+      "a  a"
+      "a  a"
+      "b  c"
+      "d  f"
+      "d  h"
+      "e  e"
+      "g  g"
+      "i  i";
+  }
+  .tile { border-radius: 14px; }
+  .tile-intro .carousel-controls { margin-top: 20px; }
+}
+
 /* ---------- Page banner (inner pages) ---------- */
 .page-banner {
   position: relative; overflow: hidden; color: var(--ink); padding: 80px 0 70px;

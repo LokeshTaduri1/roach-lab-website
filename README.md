@@ -6,7 +6,7 @@ It is a static site written in plain HTML, CSS and JavaScript, with no build ste
 ## Structure
 
 ```
-index.html          Home: hero carousel, about, research areas, SCD facts, news, call to action
+index.html          Home: photo-mosaic hero, about, research areas, SCD facts, news, call to action
 research.html       Research areas and methods
 team.html           PI profile and lab members (filterable, with bio popups)
 publications.html   Searchable and filterable publication list
@@ -15,9 +15,10 @@ contact.html        Contact form, FAQ
 404.html            "Page not found" page (GitHub Pages and Netlify show it automatically for broken links)
 css/styles.css      All styles; brand colors are at the top in :root
 js/main.js          Navigation, carousel, counters, filters, modal, form validation
-js/bloodflow.js     Animated blood-cell background in the home page hero
+js/bloodflow.js     Former animated blood-flow hero (no longer loaded; kept so it can be brought back)
 js/publications-data.js   Publication entries from PubMed (edit this to update the list)
-assets/cells/       Pre-rendered blood-cell sprites used by bloodflow.js (rebuild with tools/build-sprites.*)
+assets/cells/       Pre-rendered 3-D blood-cell sprites (spinning cells in the mosaic; rebuild with tools/build-sprites.*)
+assets/tiles/       Photos for the home page mosaic tiles (see ADD-TILE-PHOTOS-HERE.txt)
 assets/logo.svg     Lab logo mark (header, footer, page watermarks)
 assets/rutgers-favicon.ico, rutgers-icon.png   Official Rutgers "R" icon from rutgers.edu, used as the browser-tab / home-screen icon
 assets/logo-full.png      Logo + wordmark (transparent PNG) for slides and posters
@@ -39,6 +40,14 @@ assets/logo-full-dark.png Same, for dark backgrounds
 | Department or school name | top bar in each page, if you want to show it |
 
 The header and footer are repeated in each HTML file, so a change to one has to be copied into all seven (including `join.html` and `404.html`).
+
+## Home page mosaic
+
+The top of the home page is a mosaic of tiles of different sizes that together form one rectangle. Hovering over a tile (or tapping it on a phone) shows a short fact about sickle cell disease.
+
+- **Photos:** put them in `assets/tiles/` using the names listed in `assets/tiles/ADD-TILE-PHOTOS-HERE.txt`. A tile without its photo shows a coloured illustrated panel instead.
+- **Text:** each tile is a `<figure class="tile">` in `index.html`; edit its tag, title and fact (`tile-more`) there.
+- **Layout:** `grid-template-areas` under `.mosaic` in `css/styles.css` (one set for computers, tablets and phones). Each string is a row; a letter repeated across cells makes a bigger tile, and every tile must be a rectangle.
 
 ## Group photos
 

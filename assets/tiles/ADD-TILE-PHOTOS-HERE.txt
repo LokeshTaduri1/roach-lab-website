@@ -1,0 +1,17 @@
+Photos for the home page mosaic (the tiles at the top of index.html).
+
+Save each photo in this folder with exactly this file name. The tile shows the
+photo automatically; until then it shows its coloured illustrated panel.
+
+  celebration.jpg   large square tile   "Celebrating every birthday"  (birthday, party, family celebration)
+  hospital.jpg      tall tile           "When a pain crisis hits"     (hospital visit, talking with a nurse or doctor)
+  treatment.jpg     wide tile           "New ways to treat SCD"       (receiving treatment, infusion, clinic)
+  home-care.jpg     small tile          "Care starts at home"         (resting, drinking water, staying warm)
+  everyday.jpg      small tile          "Pain you can't see"          (friends, enjoying life, being happy)
+
+Tips
+- JPG, at least 1000 px on the short side, under about 400 KB. Faces near the centre
+  crop best, because each tile shows a different shape on phones and computers.
+- After adding a photo, update that tile's alt text in index.html to describe it.
+- Only use photos of real patients with their written permission (and a parent's for
+  children), or licensed stock photos.

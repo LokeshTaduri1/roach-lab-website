@@ -227,6 +227,50 @@
     restart();
   }
 
+  /* ---------- Hero photo mosaic: hover (mouse) or tap (touch) a tile to show its fact ---------- */
+  var mosaic = $(".mosaic");
+  if (mosaic) {
+    var tiles = $$(".tile:not(.tile-intro)", mosaic);
+    var setOpen = function (tile, on) {
+      tile.classList.toggle("is-open", on);
+      mosaic.classList.toggle("has-open", !!$(".tile.is-open", mosaic));
+    };
+    tiles.forEach(function (tile) {
+      // show the photo once it loads; if the file isn't there yet, keep the illustrated panel
+      var img = $(".tile-photo", tile);
+      if (img) {
+        var loaded = function () { tile.classList.add("has-photo"); };
+        var missing = function () { img.remove(); tile.classList.add("no-photo"); };
+        if (img.complete) { if (img.naturalWidth) loaded(); else missing(); }
+        else { img.addEventListener("load", loaded); img.addEventListener("error", missing); }
+      }
+
+      // soft light that follows the mouse
+      var glow = document.createElement("span");
+      glow.className = "tile-glow";
+      glow.setAttribute("aria-hidden", "true");
+      tile.appendChild(glow);
+
+      var pointer = "";
+      tile.addEventListener("pointerdown", function (e) { pointer = e.pointerType; });
+      tile.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") setOpen(tile, true); });
+      tile.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") setOpen(tile, false); });
+      tile.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        var r = tile.getBoundingClientRect();
+        tile.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        tile.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+      tile.addEventListener("click", function () {
+        if (pointer === "mouse") return; // the mouse already opened it on hover
+        var on = !tile.classList.contains("is-open");
+        tiles.forEach(function (t) { if (t !== tile) setOpen(t, false); });
+        setOpen(tile, on);
+      });
+      tile.addEventListener("focusout", function () { setOpen(tile, false); });
+    });
+  }
+
   /* ---------- Photo icon (shared by slider + banner placeholders) ---------- */
   var CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
 
