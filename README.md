@@ -41,6 +41,10 @@ assets/logo-full-dark.png Same, for dark backgrounds
 
 The header and footer are repeated in each HTML file, so a change to one has to be copied into all seven (including `join.html` and `404.html`).
 
+## Text in three lengths
+
+Dr. Powell-Roach's bio on `team.html` is written three times: `len-long` (computers), `len-medium` (tablets, up to 860px) and `len-short` (phones, up to 600px). The page shows only the one that fits the screen, so when the bio changes, update all three. The same classes can be used on any other text.
+
 ## Home page collage
 
 The top of the home page is a gallery wall of 13 photos in uneven, staggered tiles (traced from the lab's hand-drawn sketch). Hovering over a photo swaps the headline for that photo's story; clicking (or tapping) it opens a large view with the full photo, the story, the photo credit and previous / next buttons. On phones the wall becomes three staggered columns.

@@ -733,6 +733,10 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
   .person-body > p:not(.person-role) { line-height: 1.6; }
   .hide-phone { display: none; }
 }
+/* Text written in three lengths: long (computers), medium (tablets), short (phones) */
+.len-medium, .len-short { display: none; }
+@media (max-width: 860px) { .len-long { display: none; } .len-medium { display: inline; } }
+@media (max-width: 600px) { .len-medium { display: none; } .len-short { display: inline; } }
 @media (max-width: 420px) {
   .person { --photo: 130px; gap: 14px; }
   .person--pi { --photo: 145px; }

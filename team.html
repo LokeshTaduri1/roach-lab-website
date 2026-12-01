@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Sora:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261201i">
+  <link rel="stylesheet" href="css/styles.css?v=20261201j">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -133,9 +133,15 @@
           <div class="person-body">
             <h3>Keesha Powell-Roach, PhD, RN, FAAN</h3>
             <p class="person-role">Principal Investigator · Assistant Professor<span class="hide-phone"> (Tenure-Track), Division of Nursing Science</span>, Rutgers School of Nursing</p>
-            <!-- Bio source: Rutgers School of Nursing faculty profile -->
-            <p>Dr. Powell-Roach studies pain in people living with sickle cell disease (SCD). Her work combines genomic, proteomic, psychological and environmental data to understand what drives acute and chronic pain, and she is committed to reducing health disparities through personalized, culturally sensitive care.</p>
-            <p><strong>Research interests:</strong> acute and chronic pain, sickle cell disease, biobehavioral and omics integration, health disparities.</p>
+            <!-- Bio source: Rutgers School of Nursing faculty profile.
+                 Written in three lengths; the page shows one per screen size (see .len-* in css/styles.css):
+                 len-long = computers, len-medium = tablets, len-short = phones. Edit all three together. -->
+            <p>
+              <span class="len-long">Dr. Powell-Roach studies pain in people living with sickle cell disease (SCD). Her work combines genomic, proteomic, psychological and environmental data to understand what drives acute and chronic pain, and she is committed to reducing health disparities through personalized, culturally sensitive care.</span>
+              <span class="len-medium">Dr. Powell-Roach studies pain in people living with sickle cell disease (SCD), combining biological, psychological and environmental data to understand acute and chronic pain and to reduce health disparities in care.</span>
+              <span class="len-short">Dr. Powell-Roach studies acute and chronic pain in sickle cell disease and works to make pain care fairer and more personalized.</span>
+            </p>
+            <p class="hide-phone"><strong>Research interests:</strong> acute and chronic pain, sickle cell disease, biobehavioral and omics integration, health disparities.</p>
             <p class="hide-phone"><strong>Education:</strong> PhD, University of Illinois Chicago · Postdoctoral training, University of Florida</p>
             <ul class="person-links">
               <li><a href="mailto:powell-roach_lab@sn.rutgers.edu" aria-label="Email Dr. Keesha Powell-Roach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Email</a></li>
@@ -278,6 +284,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
 
-  <script src="js/main.js?v=20261201i"></script>
+  <script src="js/main.js?v=20261201j"></script>
 </body>
 </html>
