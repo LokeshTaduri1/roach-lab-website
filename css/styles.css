@@ -490,7 +490,11 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
     --foot-h: 46px;
     --avail: calc(100svh - var(--hero-top, 220px) - var(--hero-pad) - var(--foot-h));
     padding-top: var(--hero-pad);
+    /* fill the screen to its bottom edge; spare height goes around the text + photos */
+    box-sizing: border-box; min-height: calc(100svh - var(--hero-top, 220px));
+    display: flex; flex-direction: column;
   }
+  .collage-wrap { flex: 1 0 auto; }
   .collage-wrap { grid-template-columns: minmax(340px, 500px) minmax(0, 1fr); }
   .collage { width: min(100%, calc(var(--avail) * 940 / 600)); justify-self: center; }
   .collage-foot { padding-top: 12px; padding-bottom: 14px; }
