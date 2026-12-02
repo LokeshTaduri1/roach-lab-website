@@ -178,6 +178,14 @@
     var total = slides.length;
     var idx = 0, timer = null, hoverTile = null, hoverTimer = null;
     hero.style.setProperty("--slide-ms", DELAY + "ms");
+    /* where the hero starts, so the CSS can fit the collage into the rest of the screen */
+    var setHeroTop = function () {
+      hero.style.setProperty("--hero-top", Math.round(hero.getBoundingClientRect().top + window.scrollY) + "px");
+    };
+    setHeroTop();
+    window.addEventListener("resize", setHeroTop);
+    window.addEventListener("load", setHeroTop);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeroTop);
 
     var go, restart;
     var dots = [];
