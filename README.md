@@ -19,7 +19,8 @@ js/bloodflow.js     Former animated blood-flow hero (no longer loaded; kept so i
 js/publications-data.js   Publication entries from PubMed (edit this to update the list)
 assets/cells/       Pre-rendered 3-D blood-cell sprites (used by the former blood-flow hero; rebuild with tools/build-sprites.*)
 assets/tiles/       Photos for the home page collage, with sources and licences (see ADD-TILE-PHOTOS-HERE.txt)
-assets/logo.svg     Lab logo mark: a blood drop made of collage tiles (header, footer, page watermarks)
+assets/logo.svg     Lab logo mark: a DNA helix with a healthy and a sickled cell, in a dark tile (header, footer)
+assets/logo-helix.svg     The helix without its tile, for the faint watermarks on page banners
 assets/rutgers-favicon.ico, rutgers-icon.png   Official Rutgers "R" icon from rutgers.edu, used as the browser-tab / home-screen icon
 assets/logo-full.png      Logo + wordmark (transparent PNG) for slides and posters
 assets/logo-full-dark.png Same, for dark backgrounds

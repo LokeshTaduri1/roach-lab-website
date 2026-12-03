@@ -1,38 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
   <title id="t">Powell-Roach Lab logo</title>
-  <!-- Concept: a blood drop pieced together from photo tiles, like the collage on the home page.
-       Many lives make up one drop. One tile holds a healthy red blood cell, one a sickled cell,
-       and one the pulse of pain the lab studies. The tiles are staggered the way the collage is. -->
+  <!-- Concept: the genetics of pain. A DNA double helix whose rungs are a healthy red blood cell
+       and a sickled one, set in a dark rounded tile like the photo tiles on the home page.
+       The two strands weave over and under each other. -->
   <defs>
-    <path id="drop" d="M60 3 C62.5 19 96 45 96 76 A36 36 0 0 1 24 76 C24 45 57.5 19 60 3 Z"/>
-    <clipPath id="inDrop"><use href="#drop"/></clipPath>
-    <linearGradient id="tPale" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9e1"/><stop offset="1" stop-color="#f396ad"/></linearGradient>
-    <linearGradient id="tDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3002b"/><stop offset="1" stop-color="#560016"/></linearGradient>
-    <linearGradient id="tRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8ca2"/><stop offset="1" stop-color="#df325a"/></linearGradient>
-    <linearGradient id="tBright" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d7d"/><stop offset="1" stop-color="#d1103b"/></linearGradient>
-    <linearGradient id="tScarlet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef1f4e"/><stop offset="1" stop-color="#ad002b"/></linearGradient>
-    <linearGradient id="tCrimson" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8002f"/><stop offset="1" stop-color="#7a001f"/></linearGradient>
-    <radialGradient id="pallor" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="#ffbfcd"/><stop offset="1" stop-color="#e9607f"/></radialGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f2729"/><stop offset="1" stop-color="#141011"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6f8c"/><stop offset="1" stop-color="#e0153f"/></linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3002f"/><stop offset="1" stop-color="#8e0026"/></linearGradient>
+    <radialGradient id="pallor" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ffd3dc"/><stop offset="1" stop-color="#f07a95"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#cc0033" stop-opacity=".28"/><stop offset="1" stop-color="#cc0033" stop-opacity="0"/></radialGradient>
+    <path id="a" d="M38 6 C38 25 82 25 82 44 C82 63 38 61 38 80 C38 99 82 97 82 114"/>
+    <path id="b" d="M82 6 C82 25 38 25 38 44 C38 63 82 61 82 80 C82 99 38 97 38 114"/>
+    <clipPath id="xTop"><circle cx="60" cy="25" r="10"/></clipPath>
+    <clipPath id="xMid"><circle cx="60" cy="62" r="10"/></clipPath>
+    <clipPath id="xBot"><circle cx="60" cy="97" r="10"/></clipPath>
   </defs>
 
-  <g clip-path="url(#inDrop)">
-    <!-- left column of tiles -->
-    <rect x="0" y="-20" width="52" height="70" rx="6" fill="url(#tPale)"/>
-    <rect x="0" y="53.5" width="52" height="29" rx="6" fill="url(#tDeep)"/>
-    <rect x="0" y="86" width="52" height="40" rx="6" fill="url(#tRose)"/>
-    <!-- right column, staggered against the left one -->
-    <rect x="55.5" y="-20" width="70" height="54" rx="6" fill="url(#tBright)"/>
-    <rect x="55.5" y="37.5" width="70" height="41" rx="6" fill="url(#tScarlet)"/>
-    <rect x="55.5" y="82" width="70" height="44" rx="6" fill="url(#tCrimson)"/>
-    <!-- soft light across the top of the drop -->
-    <rect x="0" y="0" width="120" height="120" fill="url(#sheen)"/>
+  <!-- the tile -->
+  <rect width="120" height="120" rx="27" fill="url(#box)"/>
+  <rect x=".75" y=".75" width="118.5" height="118.5" rx="26.3" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5"/>
+  <rect width="120" height="120" rx="27" fill="url(#glow)"/>
 
-    <!-- healthy red blood cell -->
-    <circle cx="73.5" cy="58" r="10.5" fill="url(#pallor)" stroke="#fff" stroke-width="5"/>
-    <!-- sickled cell -->
-    <path d="M29.5 77 A14.5 14.5 0 0 1 48 59.5 A30 30 0 0 0 29.5 77 Z" fill="#fff"/>
-    <!-- pulse of pain -->
-    <path d="M55.5 98 H63 L67 91 L72 105 L76 94 L79 98 H97" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(60 60) scale(.8) translate(-60 -60)" fill="none" stroke-linecap="round">
+    <!-- end rungs -->
+    <path d="M50 11 H70 M50 109 H70" stroke="#f396ad" stroke-width="4"/>
+    <!-- back strand, then front strand -->
+    <use href="#b" stroke="url(#back)" stroke-width="8"/>
+    <use href="#a" stroke="url(#front)" stroke-width="8"/>
+    <!-- the strands weave: front over back at the top and bottom crossings, back over front in the middle
+         (each drawn again near the crossing with a thin dark edge, so they read as over and under) -->
+    <g clip-path="url(#xTop)"><use href="#a" stroke="#2a1a1e" stroke-width="13"/><use href="#a" stroke="url(#front)" stroke-width="8"/></g>
+    <g clip-path="url(#xBot)"><use href="#a" stroke="#22191b" stroke-width="13"/><use href="#a" stroke="url(#front)" stroke-width="8"/></g>
+    <g clip-path="url(#xMid)"><use href="#b" stroke="#2f1b20" stroke-width="13"/><use href="#b" stroke="url(#back)" stroke-width="8"/></g>
+
+    <!-- rungs: a healthy red blood cell and a sickled cell -->
+    <circle cx="60" cy="44" r="10.5" fill="url(#pallor)" stroke="#fff" stroke-width="5"/>
+    <path d="M49.5 87 A11 11 0 0 1 66 71.5 A15.5 15.5 0 0 0 49.5 87 Z" fill="#fff"/>
   </g>
 </svg>

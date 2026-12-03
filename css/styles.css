@@ -173,10 +173,10 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .lab-name { font-family: var(--font-sans); font-weight: 300; font-size: clamp(1.7rem, 4vw, 3.3rem); line-height: 1.1; letter-spacing: -.5px; color: #2a2a2a; }
 .lab-sub { font-family: var(--font-sans); font-weight: 300; font-size: clamp(1rem, 1.8vw, 1.6rem); color: #444; margin-top: 10px; }
 
-/* Logo lockup: the tile drop mark + a wordmark. The strip under the name repeats the
-   mark's tiles (and the home page collage): uneven pieces in the same reds.
+/* Logo lockup: the helix tile mark + a wordmark. The strip under the name echoes the
+   home page collage: uneven tiles in the logo's reds.
    Everything scales from --m (the mark size). */
-.lab-logo { --m: 104px; display: flex; align-items: center; gap: calc(var(--m) * 0.06); flex-shrink: 0; color: var(--ink); }
+.lab-logo { --m: 104px; display: flex; align-items: center; gap: calc(var(--m) * 0.16); flex-shrink: 0; color: var(--ink); }
 .lab-logo-mark { width: var(--m); height: var(--m); flex: none; transition: transform .5s var(--ease); }
 .lab-logo:hover .lab-logo-mark { transform: translateY(-2px) rotate(-4deg); }
 .lab-logo-text { display: flex; flex-direction: column; }
