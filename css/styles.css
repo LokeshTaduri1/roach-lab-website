@@ -173,12 +173,11 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .lab-name { font-family: var(--font-sans); font-weight: 300; font-size: clamp(1.7rem, 4vw, 3.3rem); line-height: 1.1; letter-spacing: -.5px; color: #2a2a2a; }
 .lab-sub { font-family: var(--font-sans); font-weight: 300; font-size: clamp(1rem, 1.8vw, 1.6rem); color: #444; margin-top: 10px; }
 
-/* Logo lockup: the helix tile mark + a wordmark. The strip under the name echoes the
+/* Logo lockup: the turning DNA helix mark + a wordmark. The strip under the name echoes the
    home page collage: uneven tiles in the logo's reds.
    Everything scales from --m (the mark size). */
-.lab-logo { --m: 104px; display: flex; align-items: center; gap: calc(var(--m) * 0.16); flex-shrink: 0; color: var(--ink); }
-.lab-logo-mark { width: var(--m); height: var(--m); flex: none; transition: transform .5s var(--ease); }
-.lab-logo:hover .lab-logo-mark { transform: translateY(-2px) rotate(-4deg); }
+.lab-logo { --m: 104px; display: flex; align-items: center; gap: calc(var(--m) * -0.06); flex-shrink: 0; color: var(--ink); }
+.lab-logo-mark { width: var(--m); height: var(--m); flex: none; }
 .lab-logo-text { display: flex; flex-direction: column; }
 .wm-name {
   font-family: 'Sora', var(--font-sans); font-weight: 600; font-size: calc(var(--m) * 0.33);
@@ -202,7 +201,7 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
   letter-spacing: .26em; color: var(--muted); white-space: nowrap; line-height: 1;
 }
 @keyframes wm-tile { from { opacity: 0; transform: scaleX(.2); } }
-@media (prefers-reduced-motion: reduce) { .lab-logo:hover .wm-strip i { animation: none; } .lab-logo:hover .lab-logo-mark { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lab-logo:hover .wm-strip i { animation: none; } }
 
 /* footer version on the dark background */
 .lab-logo--footer { --m: 70px; margin-bottom: 20px; }
