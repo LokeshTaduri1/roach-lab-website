@@ -6,7 +6,7 @@ It is a static site written in plain HTML, CSS and JavaScript, with no build ste
 ## Structure
 
 ```
-index.html          Home: hero carousel, about, research areas, SCD facts, news, call to action
+index.html          Home: hero carousel over the blood-flow animation, about, research areas, SCD facts, news, call to action
 research.html       Research areas and methods
 team.html           PI profile and lab members (filterable, with bio popups)
 publications.html   Searchable and filterable publication list
@@ -17,8 +17,10 @@ css/styles.css      All styles; brand colors are at the top in :root
 js/main.js          Navigation, carousel, counters, filters, modal, form validation
 js/bloodflow.js     Animated blood-cell background in the home page hero
 js/publications-data.js   Publication entries from PubMed (edit this to update the list)
-assets/cells/       Pre-rendered blood-cell sprites used by bloodflow.js (rebuild with tools/build-sprites.*)
-assets/logo.svg     Lab logo mark (header, footer, page watermarks)
+assets/cells/       Pre-rendered 3-D blood-cell sprites used by bloodflow.js (rebuild with tools/build-sprites.*)
+assets/logo.svg     Lab logo mark: a slowly turning DNA helix with a healthy and a sickled cell (header, footer).
+                    Built by tools/build-logo.js: change that and run `node tools/build-logo.js`
+assets/logo-helix.svg     The same helix, standing still, for the faint watermarks on page banners
 assets/rutgers-favicon.ico, rutgers-icon.png   Official Rutgers "R" icon from rutgers.edu, used as the browser-tab / home-screen icon
 assets/logo-full.png      Logo + wordmark (transparent PNG) for slides and posters
 assets/logo-full-dark.png Same, for dark backgrounds
@@ -40,9 +42,13 @@ assets/logo-full-dark.png Same, for dark backgrounds
 
 The header and footer are repeated in each HTML file, so a change to one has to be copied into all seven (including `join.html` and `404.html`).
 
+## Text in three lengths
+
+Dr. Powell-Roach's bio on `team.html` and the "About the lab" text on `index.html` are written in several lengths: `len-long` (computers), `len-medium` (tablets, up to 860px) and `len-short` (phones, up to 600px). The page shows only the one that fits the screen, so when the bio changes, update all three. The same classes can be used on any other text.
+
 ## Group photos
 
-- **Home page slider:** the full-width slider above "About the lab" shows `assets/gallery/group-1.jpg` … `group-3.jpg`. Captions are in `index.html` (search for `strip-slide`). The photo fills the width up to 1200px; on bigger screens it stays centred and a blurred copy of it (the `strip-bg` div, keep its file name the same as the `img`) fills both sides. The `object-position` on each `img` sets which part stays in view (lower % moves the crop up). To add more photos, copy one `<figure class="strip-slide">` block; the dots update themselves.
+- **Home page slider:** the full-width slider at the bottom of the page, just above the footer, shows `assets/gallery/group-1.jpg` … `group-3.jpg`. Captions are in `index.html` (search for `strip-slide`). The photo fills the width up to 1200px; on bigger screens it stays centred and a blurred copy of it (the `strip-bg` div, keep its file name the same as the `img`) fills both sides. The `object-position` on each `img` sets which part stays in view (lower % moves the crop up). To add more photos, copy one `<figure class="strip-slide">` block; the dots update themselves.
 - **Join the Lab page banner:** `join.html` shows `assets/gallery/group-1.jpg` across the top. To use a different photo, change the `src` in the `photo-banner` section.
 
 A missing file shows a "Group photo coming soon" placeholder. Wide landscape photos (at least 1800 px wide) look best.
