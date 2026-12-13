@@ -615,6 +615,15 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .bio-more p { margin: 0 0 12px; }
 .bio-more .bio-note { font-style: italic; font-size: .93rem; }
 @media (max-width: 600px) { .bio-more p { font-size: .95rem; line-height: 1.6; } }
+/* Home: lab name spelled out (RELIEF initials in scarlet), mission + vision */
+.relief-name b { color: var(--scarlet); font-weight: inherit; }
+.mission-label { font-family: var(--font-sans); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--scarlet); margin: 18px 0 8px; }
+.vision-box { margin: 0 0 28px; padding: 18px 22px; background: var(--scarlet-soft); border-left: 4px solid var(--scarlet); border-radius: 0 var(--radius) var(--radius) 0; }
+.vision-box .eyebrow { margin-bottom: 6px; }
+.vision-box p { margin: 0; color: var(--ink); font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.55; }
+#about .check-list { margin: 18px 0 24px; }
+#about .check-list strong { color: var(--ink); }
+@media (max-width: 600px) { .vision-box { padding: 14px 16px; } .vision-box p { font-size: 1rem; } }
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 20px; }
 .tag {
   display: inline-block; font-size: .78rem; font-weight: 600; padding: 5px 12px; border-radius: 999px;
