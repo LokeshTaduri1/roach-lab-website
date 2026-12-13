@@ -603,6 +603,18 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .pi-card h3 { margin: 6px 0 2px; }
 .pi-card .role { color: var(--scarlet); font-weight: 600; font-size: .95rem; margin-bottom: 14px; }
 .pi-card p { color: var(--muted); font-size: .97rem; }
+.pi-card .pi-bio { text-align: left; font-size: .93rem; line-height: 1.6; margin: 0 0 4px; }
+/* Team page: PI's full bio opens under the first paragraph */
+.bio-more { margin: 0 0 14px; }
+.bio-more summary { display: inline-block; cursor: pointer; font-weight: 600; color: var(--scarlet); list-style: none; }
+.bio-more summary::-webkit-details-marker { display: none; }
+.bio-more summary::after { content: " +"; font-weight: 700; }
+.bio-more[open] summary { margin-bottom: 12px; }
+.bio-more[open] summary::after { content: " \2212"; }
+.bio-more summary:hover { color: var(--scarlet-dark); text-decoration: underline; }
+.bio-more p { margin: 0 0 12px; }
+.bio-more .bio-note { font-style: italic; font-size: .93rem; }
+@media (max-width: 600px) { .bio-more p { font-size: .95rem; line-height: 1.6; } }
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 20px; }
 .tag {
   display: inline-block; font-size: .78rem; font-weight: 600; padding: 5px 12px; border-radius: 999px;
