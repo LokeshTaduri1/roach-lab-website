@@ -11,6 +11,7 @@ research.html       Research areas and methods
 team.html           PI profile and lab members (filterable, with bio popups)
 publications.html   Searchable and filterable publication list
 join.html           Opportunities for students, trainees, collaborators and volunteers
+participate.html    Research participation: current studies, what to expect, how to take part
 contact.html        Contact form, FAQ
 404.html            "Page not found" page (GitHub Pages and Netlify show it automatically for broken links)
 css/styles.css      All styles; brand colors are at the top in :root

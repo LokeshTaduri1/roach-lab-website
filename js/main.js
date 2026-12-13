@@ -67,7 +67,7 @@
     { t: "Lab members", u: "team.html#members", k: "team people members students coordinator graduate phd jeanene barrett ashley iwu lokesh taduri hyejin jeon" },
     { t: "Publications", u: "publications.html", k: "papers articles journal pubmed research output" },
     { t: "Join the lab", u: "join.html", k: "join positions opportunities undergraduate graduate phd postdoc apply jobs" },
-    { t: "Volunteer for a research study", u: "join.html#participate", k: "volunteer participate study patients families sickle cell research participation" },
+    { t: "Participate in research", u: "participate.html", k: "participate volunteer study studies patients families sickle cell research participation stroke memory nutrition inflammation bridging the gap young adults transition" },
     { t: "Collaborate with the lab", u: "join.html#collaborate", k: "collaborate collaboration clinicians researchers community partners" },
     { t: "Research participation & FAQ", u: "contact.html#faq", k: "participate study volunteer faq questions patients" },
     { t: "Contact", u: "contact.html", k: "contact email phone address location message" }
@@ -495,7 +495,7 @@
       var html = "", current = null;
       filtered.forEach(function (p, i) {
         if (p.year !== current) { current = p.year; html += '<h2 class="pub-year">' + p.year + "</h2>"; }
-        var authors = hl(p.authors, q).replace(/\b((?:Powell-)?Roach K[A-Z]?)\b/g, "<strong>$1</strong>");
+        var authors = hl(p.authors, q).replace(/\b((?:Powell[- ])?Roach K[A-Z]?|Powell KL)\b/g, "<strong>$1</strong>");
         var pubmedUrl = p.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(p.pmid) + "/" : p.pubmed;
         var doiUrl = p.doi ? "https://doi.org/" + p.doi : "";
         var mainUrl = doiUrl || pubmedUrl;
