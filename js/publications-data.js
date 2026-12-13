@@ -1,8 +1,9 @@
 /* =========================================================
    PUBLICATIONS DATA
    ---------------------------------------------------------
-   Source: PubMed search "Powell-Roach K" (40 results) and
-   Dr. Powell-Roach's Rutgers School of Nursing profile.
+   Sources: PubMed (as Powell-Roach K, Roach K and Powell KL), her ORCID record
+   (0000-0001-8117-3445), Google Scholar and Crossref. Peer-reviewed journal
+   articles only (conference abstracts and errata are left out).
    The list is sorted automatically, newest first, by `date`.
 
    Fields:
@@ -333,5 +334,99 @@ window.PUBLICATIONS = [
     journal: "J Sex Med. 2019 Aug;16(8):1255-1263.",
     doi: "10.1016/j.jsxm.2019.05.004", pmid: "31204266",
     topics: ["Chronic pain"]
+  },
+  {
+    date: "2025-06",
+    title: "Link Your Large Health Data Sets to the Area Deprivation Index, the ezADI Way.",
+    authors: "Reagan S, Prescott D, Cao X, Girdwood T, Roach K, Stanfill AG",
+    journal: "Res Nurs Health. 2025 Jun;48(3):406-412.",
+    doi: "10.1002/nur.22461", pmid: "40105002",
+    topics: ["Health equity"]
+  },
+  {
+    date: "2020-02",
+    title: "Keys to Recruiting and Retaining Seriously Ill African Americans With Sickle Cell Disease in Longitudinal Studies: Respectful Engagement and Persistence.",
+    authors: "Suarez ML, Schlaeger JM, Angulo V, Shuey DA, Carrasco J, Roach KL, Ezenwa MO, Yao Y, Wang ZJ, Molokie RE, Wilkie DJ",
+    journal: "Am J Hosp Palliat Care. 2020 Feb;37(2):123-128.",
+    doi: "10.1177/1049909119868657", pmid: "31394904",
+    topics: ["Sickle cell disease","Cancer & palliative care"]
+  },
+  {
+    date: "2019-02-22",
+    title: "Sensory pain characteristics of vulvodynia and their association with nociceptive and neuropathic pain: an online survey pilot study.",
+    authors: "Schlaeger JM, Patil CL, Steffen AD, Pauls HA, Roach KL, Thornton PD, Hartmann D, Kobak WH, Yao Y, Suarez ML, Hughes TL, Wilkie DJ",
+    journal: "Pain Rep. 2019 Mar-Apr;4(2):e713.",
+    doi: "10.1097/PR9.0000000000000713", pmid: "31041417",
+    topics: ["Chronic pain"]
+  },
+  {
+    date: "2018-08",
+    title: "The AVPR1A Gene and Its Single Nucleotide Polymorphism rs10877969: A Literature Review of Associations with Health Conditions and Pain.",
+    authors: "Roach KL, Hershberger PE, Rutherford JN, Molokie RE, Wang ZJ, Wilkie DJ",
+    journal: "Pain Manag Nurs. 2018 Aug;19(4):430-444.",
+    doi: "10.1016/j.pmn.2018.01.003", pmid: "29503216",
+    type: "Review",
+    topics: ["Sickle cell disease","Genetics & omics","Pain science"]
+  },
+  {
+    date: "2018-06",
+    title: "Treatment-Seeking Behaviors of Persons With Rheumatoid Arthritis.",
+    authors: "Schlaeger JM, Roach K, Golas M, Takayama M, Wilkie DJ",
+    journal: "J Holist Nurs. 2018 Jun;36(2):179-191.",
+    doi: "10.1177/0898010117693539", pmid: "28506103",
+    topics: ["Chronic pain"]
+  },
+  {
+    date: "1998-06",
+    title: "Genetic studies of polymorphisms in ten non-insulin-dependent diabetes mellitus candidate genes in Tamil Indians from Pondichery.",
+    authors: "Leprêtre F, Vionnet N, Budhan S, Dina C, Powell KL, Génin E, Das AK, Nallam V, Passa P, Froguel P",
+    journal: "Diabetes Metab. 1998 Jun;24(3):244-50.",
+    pmid: "9690058",
+    note: "Published as Keesha L. Powell.",
+    topics: ["Genetics & omics"]
+  },
+  {
+    date: "1994-05-01",
+    title: "Human G-protein-coupled inwardly rectifying potassium channel (GIRK1) gene (KCNJ3): localization to chromosome 2 and identification of a simple tandem repeat polymorphism.",
+    authors: "Stoffel M, Espinosa R 3rd, Powell KL, Philipson LH, Le Beau MM, Bell GI",
+    journal: "Genomics. 1994 May 1;21(1):254-6.",
+    doi: "10.1006/geno.1994.1253", pmid: "8088798",
+    note: "Published as Keesha L. Powell.",
+    topics: ["Genetics & omics"]
+  },
+  {
+    date: "1993-06",
+    title: "Identification of glucokinase mutations in subjects with gestational diabetes mellitus.",
+    authors: "Stoffel M, Bell KL, Blackburn CL, Powell KL, Seo TS, Takeda J, Vionnet N, Xiang KS, Gidh-Jain M, Pilkis SJ",
+    journal: "Diabetes. 1993 Jun;42(6):937-40.",
+    doi: "10.2337/diab.42.6.937", pmid: "8495817",
+    note: "Published as Keesha L. Powell.",
+    topics: ["Genetics & omics"]
+  },
+  {
+    date: "2026-01-15",
+    title: "Haloperidol or amitriptyline for chronic neuropathic pain in adults with SCD: a systematic review.",
+    authors: "Wilkie DJ, Jenerette C, Matthie N, Ansell M, Abbas M, Fanfan D, Powell Roach K, Dyal BW, Ezenwa MO, Schlaeger JM, Ablordeppey SY, Molokie RE, Wang J",
+    journal: "Journal of Sickle Cell Disease. 2026;3(1):yoag044.",
+    doi: "10.1093/jscdis/yoag044",
+    type: "Systematic review",
+    topics: ["Sickle cell disease","Chronic pain"]
+  },
+  {
+    date: "2026-01-15",
+    title: "Nursing without borders: culturally tailoring a US SCD nursing excellence train-the-trainer bootcamp model for nurses in Nigeria and across Africa.",
+    authors: "Ibemere SO, Carroll Y, Kenny A, Corley P, Day SW, Odesina V, Okonkwo P, Powell-Roach K, Sylvestre C, Jaja C",
+    journal: "Journal of Sickle Cell Disease. 2026;3(1):yoag010.",
+    doi: "10.1093/jscdis/yoag010",
+    topics: ["Sickle cell disease","Nursing education"]
+  },
+  {
+    date: "2025-01-17",
+    title: "SCD Nursing Education: A Scoping Review.",
+    authors: "Clemons B, Graff C, Vick LL, Powell-Roach K, Ibemere S, Day SW",
+    journal: "Journal of Sickle Cell Disease. 2025;2(1):yoaf022.",
+    doi: "10.1093/jscdis/yoaf022",
+    type: "Scoping review",
+    topics: ["Sickle cell disease","Nursing education"]
   }
 ];

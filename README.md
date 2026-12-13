@@ -1,23 +1,25 @@
-# Powell-Roach Lab Website
+# Pain RELIEF Lab Website
 
-The website for the Powell-Roach Lab (Dr. Keesha Powell-Roach, Rutgers University), which studies sickle cell disease and pain.
+The website for the Pain RELIEF Lab (Research & Education Linking Inequity, Etiology, and Function) at Rutgers University, led by Dr. Keesha Powell-Roach. The lab studies pain in sickle cell disease.
 It is a static site written in plain HTML, CSS and JavaScript, with no build step. Open `index.html` in a browser to view it.
 
 ## Structure
 
 ```
-index.html          Home: hero carousel over the blood-flow animation, about, research areas, SCD facts, news, call to action
+index.html          Home: photo-collage hero, about, research areas, SCD facts, news, call to action
 research.html       Research areas and methods
 team.html           PI profile and lab members (filterable, with bio popups)
 publications.html   Searchable and filterable publication list
 join.html           Opportunities for students, trainees, collaborators and volunteers
+participate.html    Research participation: current studies, what to expect, how to take part
 contact.html        Contact form, FAQ
 404.html            "Page not found" page (GitHub Pages and Netlify show it automatically for broken links)
 css/styles.css      All styles; brand colors are at the top in :root
 js/main.js          Navigation, carousel, counters, filters, modal, form validation
-js/bloodflow.js     Animated blood-cell background in the home page hero
+js/bloodflow.js     Former animated blood-flow hero (no longer loaded; kept so it can be brought back)
 js/publications-data.js   Publication entries from PubMed (edit this to update the list)
-assets/cells/       Pre-rendered 3-D blood-cell sprites used by bloodflow.js (rebuild with tools/build-sprites.*)
+assets/cells/       Pre-rendered 3-D blood-cell sprites (used by the former blood-flow hero; rebuild with tools/build-sprites.*)
+assets/tiles/       Photos for the home page collage, with sources and licences (see ADD-TILE-PHOTOS-HERE.txt)
 assets/logo.svg     Lab logo mark: a slowly turning DNA helix with a healthy and a sickled cell (header, footer).
                     Built by tools/build-logo.js: change that and run `node tools/build-logo.js`
 assets/logo-helix.svg     The same helix, standing still, for the faint watermarks on page banners
@@ -46,10 +48,19 @@ The header and footer are repeated in each HTML file, so a change to one has to 
 
 Dr. Powell-Roach's bio on `team.html` and the "About the lab" text on `index.html` are written in several lengths: `len-long` (computers), `len-medium` (tablets, up to 860px) and `len-short` (phones, up to 600px). The page shows only the one that fits the screen, so when the bio changes, update all three. The same classes can be used on any other text.
 
+## Home page collage
+
+The top of the home page is a gallery wall of 13 photos in uneven, staggered tiles (traced from the lab's hand-drawn sketch). Hovering over a photo swaps the headline for that photo's story; clicking (or tapping) it opens a large view with the full photo, the story, the photo credit and previous / next buttons. On phones the wall becomes three staggered columns.
+
+- **Slider vs. photos:** the ‹ › arrows, dots and autoplay change only the 3 headline messages. A photo's story appears in their place only while that photo is hovered.
+- **Text and photos:** each photo is a `<button class="ctile">` in `index.html`. Its `data-tag`, `data-title`, `data-fact`, `data-alt` and `data-credit` hold the words shown for it.
+- **Position and size:** `--x`, `--y`, `--w`, `--h` in the tile's `style` (percent of the collage) and `--ar` is its shape on phones.
+- **Photos and credits:** `assets/tiles/` (two sizes per photo). Sources and licences are in `assets/tiles/ADD-TILE-PHOTOS-HERE.txt` and in the "Photo credits" list under the collage; keep them in step. The blood-smear photo is CC BY 2.0, so its credit must stay.
+
 ## Group photos
 
-- **Home page slider:** the full-width slider at the bottom of the page, just above the footer, shows `assets/gallery/group-1.jpg` … `group-3.jpg`. Captions are in `index.html` (search for `strip-slide`). The photo fills the width up to 1200px; on bigger screens it stays centred and a blurred copy of it (the `strip-bg` div, keep its file name the same as the `img`) fills both sides. The `object-position` on each `img` sets which part stays in view (lower % moves the crop up). To add more photos, copy one `<figure class="strip-slide">` block; the dots update themselves.
-- **Join the Lab page banner:** `join.html` shows `assets/gallery/group-1.jpg` across the top. To use a different photo, change the `src` in the `photo-banner` section.
+- **Home page slider:** the full-width slider at the bottom of the page, just above the footer, shows `assets/gallery/group-2.jpg` and `group-3.jpg`. Captions are in `index.html` (search for `strip-slide`). The photo fills the width up to 1200px; on bigger screens it stays centred and a blurred copy of it (the `strip-bg` div, keep its file name the same as the `img`) fills both sides. The `object-position` on each `img` sets which part stays in view (lower % moves the crop up). To add more photos, copy one `<figure class="strip-slide">` block; the dots update themselves.
+- **Join the Lab and Participate page banners:** `join.html` shows `assets/gallery/group-3.jpg` and `participate.html` shows `group-2.jpg` across the top. To use a different photo, change the `src` in the `photo-banner` section.
 
 A missing file shows a "Group photo coming soon" placeholder. Wide landscape photos (at least 1800 px wide) look best.
 
