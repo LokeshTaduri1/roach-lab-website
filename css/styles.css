@@ -519,7 +519,8 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 
 /* tablets: text above, collage full width */
 @media (max-width: 1000px) {
-  .collage-wrap { grid-template-columns: 1fr; gap: 28px; }
+  .collage-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero-copy, .collage { min-width: 0; }
   .collage-hero .slides, .story { max-width: 640px; }
   .collage-foot { justify-content: flex-start; }
   .photo-credits summary { text-align: left; }
@@ -527,12 +528,14 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
   .lb-figure { min-height: 0; max-height: 52vh; }
   .lb-img { max-height: 52vh; }
 }
-/* phones: the collage becomes a staggered 3-column wall */
+/* phones: the collage becomes a staggered 4-column wall */
 @media (max-width: 640px) {
-  .collage { aspect-ratio: auto; columns: 3; column-gap: 8px; }
+  /* 4 narrow columns keep the photo wall short on phones (3 made it about two screens tall) */
+  .collage { aspect-ratio: auto; columns: 4; column-gap: 6px; }
+  .collage-hero .eyebrow { white-space: normal; }
   .ctile {
     position: relative; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: clamp(.62, var(--ar), 1.15);
-    display: block; margin: 0 0 8px; break-inside: avoid; border-radius: 8px;
+    display: block; margin: 0 0 6px; break-inside: avoid; border-radius: 6px;
   }
   .ctile-tag { display: none; }
   .photo-credits ul { columns: 1; }
