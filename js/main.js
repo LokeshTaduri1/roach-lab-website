@@ -1,5 +1,5 @@
 /* =========================================================
-   Pain RELIEF Lab — interactions
+   Powell-Roach Pain Lab — interactions
    ========================================================= */
 (function () {
   "use strict";
@@ -54,8 +54,8 @@
 
   /* ---------- Site search ---------- */
   var SEARCH_INDEX = [
-    { t: "Home", u: "index.html", k: "home welcome pain relief lab powell-roach powell roach rutgers" },
-    { t: "About the lab", u: "index.html#about", k: "about mission vision relief research education linking inequity etiology function sickle cell disease scd" },
+    { t: "Home", u: "index.html", k: "home welcome powell-roach pain lab relief powell-roach powell roach rutgers" },
+    { t: "About the lab", u: "index.html#about", k: "about mission vision tagline listen deeply question boldly care equitably research education inequity etiology mechanisms function sickle cell disease scd" },
     { t: "What we study", u: "index.html#research-areas", k: "research focus areas topics" },
     { t: "Lab news", u: "index.html#news", k: "news updates world sickle cell day recruiting announcements" },
     { t: "Research overview", u: "research.html", k: "research science studies methods approach" },
@@ -558,7 +558,7 @@
       var data = {};
       fields.forEach(function (f) { data[f.name] = f.value.trim(); });
       var to = form.getAttribute("data-email");
-      var subject = "[Pain RELIEF Lab] " + data.subject + " inquiry from " + data.name;
+      var subject = "[Powell-Roach Pain Lab] " + data.subject + " inquiry from " + data.name;
       var success = $(".form-success", form);
       var failure = $(".form-failure", form);
       var btn = $("button[type=submit]", form);

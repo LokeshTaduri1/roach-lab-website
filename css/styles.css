@@ -519,7 +519,8 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 
 /* tablets: text above, collage full width */
 @media (max-width: 1000px) {
-  .collage-wrap { grid-template-columns: 1fr; gap: 28px; }
+  .collage-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero-copy, .collage { min-width: 0; }
   .collage-hero .slides, .story { max-width: 640px; }
   .collage-foot { justify-content: flex-start; }
   .photo-credits summary { text-align: left; }
@@ -527,12 +528,14 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
   .lb-figure { min-height: 0; max-height: 52vh; }
   .lb-img { max-height: 52vh; }
 }
-/* phones: the collage becomes a staggered 3-column wall */
+/* phones: the collage becomes a staggered 4-column wall */
 @media (max-width: 640px) {
-  .collage { aspect-ratio: auto; columns: 3; column-gap: 8px; }
+  /* 4 narrow columns keep the photo wall short on phones (3 made it about two screens tall) */
+  .collage { aspect-ratio: auto; columns: 4; column-gap: 6px; }
+  .collage-hero .eyebrow { white-space: normal; }
   .ctile {
     position: relative; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: clamp(.62, var(--ar), 1.15);
-    display: block; margin: 0 0 8px; break-inside: avoid; border-radius: 8px;
+    display: block; margin: 0 0 6px; break-inside: avoid; border-radius: 6px;
   }
   .ctile-tag { display: none; }
   .photo-credits ul { columns: 1; }
@@ -615,14 +618,15 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 .bio-more p { margin: 0 0 12px; }
 .bio-more .bio-note { font-style: italic; font-size: .93rem; }
 @media (max-width: 600px) { .bio-more p { font-size: .95rem; line-height: 1.6; } }
-/* Home: lab name spelled out (RELIEF initials in scarlet), mission + vision */
-.relief-name b { color: var(--scarlet); font-weight: inherit; }
+/* Home: tagline (middle phrase in scarlet), what each phrase means, mission + vision */
+.lab-tagline b { color: var(--scarlet); font-weight: inherit; }
+.tagline-list { list-style: none; padding: 0; margin: 14px 0 6px; display: grid; gap: 8px; }
+.tagline-list li { padding-left: 14px; border-left: 3px solid #f396ad; line-height: 1.5; }
+.tagline-list strong { color: var(--scarlet); }
 .mission-label { font-family: var(--font-sans); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--scarlet); margin: 18px 0 8px; }
 .vision-box { margin: 0 0 28px; padding: 18px 22px; background: var(--scarlet-soft); border-left: 4px solid var(--scarlet); border-radius: 0 var(--radius) var(--radius) 0; }
 .vision-box .eyebrow { margin-bottom: 6px; }
 .vision-box p { margin: 0; color: var(--ink); font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.55; }
-#about .check-list { margin: 18px 0 24px; }
-#about .check-list strong { color: var(--ink); }
 @media (max-width: 600px) { .vision-box { padding: 14px 16px; } .vision-box p { font-size: 1rem; } }
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 20px; }
 .tag {
@@ -981,6 +985,7 @@ textarea.field { min-height: 140px; resize: vertical; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .site-footer a { color: rgba(255,255,255,.8); }
 .site-footer a:hover { color: #fff; }
+.site-footer .footer-tagline { color: #fff; font-weight: 600; margin-bottom: 6px; }
 .footer-bottom {
   margin-top: 56px; border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0;
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .85rem;
