@@ -1,6 +1,6 @@
-# Pain RELIEF Lab Website
+# Powell-Roach Pain Lab Website
 
-The website for the Pain RELIEF Lab (Research & Education Linking Inequity, Etiology, and Function) at Rutgers University, led by Dr. Keesha Powell-Roach. The lab studies pain in sickle cell disease.
+The website for the Powell-Roach Pain Lab at Rutgers University, led by Dr. Keesha Powell-Roach. The lab studies pain in sickle cell disease.
 It is a static site written in plain HTML, CSS and JavaScript, with no build step. Open `index.html` in a browser to view it.
 
 ## Structure

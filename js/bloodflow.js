@@ -1,5 +1,5 @@
 /* =========================================================
-   Pain RELIEF Lab — interactive blood-flow / vaso-occlusion scene
+   Powell-Roach Pain Lab — interactive blood-flow / vaso-occlusion scene
    ---------------------------------------------------------
    Healthy red blood cells tumble through a vessel. In
    "Sickle crisis" mode, rigid sickle-shaped cells lodge where
