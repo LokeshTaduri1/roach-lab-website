@@ -1056,3 +1056,20 @@ textarea.field { min-height: 140px; resize: vertical; }
 @media print {
   .uni-bar, .main-nav, .to-top, .carousel-controls, .site-footer { display: none; }
 }
+
+/* Participate: current studies, each opens to show details and its screening survey link */
+.studies { display: grid; gap: 14px; margin: 18px 0 0; }
+.study { background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: box-shadow .2s, border-color .2s; scroll-margin-top: 90px; }
+.study:hover, .study[open] { border-color: #f0b8c4; box-shadow: 0 10px 26px rgba(204,0,51,.08); }
+.study summary { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; padding: 18px 56px 18px 22px; cursor: pointer; list-style: none; position: relative; }
+.study summary::-webkit-details-marker { display: none; }
+.study summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--scarlet-soft); color: var(--scarlet); font-weight: 700; font-size: 1.15rem; line-height: 1; }
+.study[open] summary::after { content: "\2212"; background: var(--scarlet); color: #fff; }
+.study-title { font-weight: 700; color: var(--ink); font-size: 1.05rem; }
+.study-meta { font-size: .85rem; color: var(--scarlet); font-weight: 600; }
+.study-body { padding: 0 22px 22px; border-top: 1px solid var(--line); padding-top: 16px; }
+.study-body p { margin: 0 0 12px; }
+.study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; }
+.study-contact { font-weight: 600; }
+.btn-disabled { background: #eee; color: #777; border: 1px solid #ddd; cursor: not-allowed; box-shadow: none; }
+@media (max-width: 600px) { .study summary { padding: 16px 52px 16px 16px; } .study-body { padding: 14px 16px 18px; } }
