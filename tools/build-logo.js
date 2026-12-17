@@ -42,7 +42,7 @@ for (let y = Q - UNIT; y <= Y1; y += P) {
 
 function svg(animated) {
   const head = animated
-    ? `<title id="t">Powell-Roach Pain Lab logo</title>\n  `
+    ? `<title id="t">Powell-Roach PAIN Lab logo</title>\n  `
     : "";
   const style = animated ? `
   <style>
