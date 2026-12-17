@@ -1,5 +1,5 @@
 /* =========================================================
-   Powell-Roach Pain Lab — interactions
+   Powell-Roach PAIN Lab — interactions
    ========================================================= */
 (function () {
   "use strict";
@@ -558,7 +558,7 @@
       var data = {};
       fields.forEach(function (f) { data[f.name] = f.value.trim(); });
       var to = form.getAttribute("data-email");
-      var subject = "[Powell-Roach Pain Lab] " + data.subject + " inquiry from " + data.name;
+      var subject = "[Powell-Roach PAIN Lab] " + data.subject + " inquiry from " + data.name;
       var success = $(".form-success", form);
       var failure = $(".form-failure", form);
       var btn = $("button[type=submit]", form);
