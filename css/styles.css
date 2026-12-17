@@ -1073,3 +1073,7 @@ textarea.field { min-height: 140px; resize: vertical; }
 .study-contact { font-weight: 600; }
 .btn-disabled { background: #eee; color: #777; border: 1px solid #ddd; cursor: not-allowed; box-shadow: none; }
 @media (max-width: 600px) { .study summary { padding: 16px 52px 16px 16px; } .study-body { padding: 14px 16px 18px; } }
+/* content fades in as a study card or full bio opens */
+@keyframes soft-in { from { opacity: 0; transform: translateY(-6px); } }
+.study[open] .study-body, .bio-more[open] > p { animation: soft-in .45s cubic-bezier(.25,.8,.25,1); }
+@media (prefers-reduced-motion: reduce) { .study[open] .study-body, .bio-more[open] > p { animation: none; } }

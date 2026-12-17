@@ -617,3 +617,34 @@
     }
   }
 })();
+
+/* Smooth open and close for study cards (Participate) and "Read full bio" (Team).
+   A plain <details> snaps open; this animates its height instead. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !Element.prototype.animate) return;
+  Array.prototype.forEach.call(document.querySelectorAll("details.study, details.bio-more"), function (d) {
+    var summary = d.querySelector("summary"), anim = null, closing = false;
+    function finish(opening) {
+      anim = null; closing = false;
+      if (!opening) d.open = false;
+      d.style.overflow = "";
+    }
+    summary.addEventListener("click", function (e) {
+      e.preventDefault();
+      var start = d.offsetHeight;
+      if (anim) anim.cancel();
+      d.style.overflow = "hidden";
+      var opening = !d.open || closing, end;
+      if (opening) {
+        d.open = true;
+        end = d.offsetHeight;
+      } else {
+        closing = true;
+        end = summary.offsetHeight + (d.offsetHeight - d.clientHeight);
+      }
+      anim = d.animate({ height: [start + "px", end + "px"] }, { duration: 420, easing: "cubic-bezier(.25,.8,.25,1)" });
+      anim.onfinish = function () { finish(opening); };
+    });
+  });
+})();
