@@ -807,13 +807,13 @@ body.menu-open::after { opacity: 1; visibility: visible; pointer-events: auto; t
 }
 
 /* ---------- Full-width group photo slider (home) ---------- */
-.photo-strip { position: relative; overflow: hidden; height: clamp(260px, 42.86vw, 680px); background: #1c1517; }
+.photo-strip { position: relative; overflow: hidden; height: clamp(220px, 42.86vw, 514px); background: #1c1517; }
 .strip-track { display: flex; height: 100%; transition: transform .8s var(--ease); }
 .strip-slide { flex: 0 0 100%; height: 100%; margin: 0; position: relative; overflow: hidden; }
 /* Photo fills the width up to 1200px; on bigger screens it stays centred and a blurred copy fills both sides */
 .strip-slide img {
   position: relative; width: 100%; max-width: 1200px; height: 100%; margin: 0 auto;
-  object-fit: cover; object-position: center 40%; display: block;
+  object-fit: contain; object-position: center 40%; display: block;
   box-shadow: 0 0 60px rgba(0,0,0,.35);
 }
 .strip-bg {
