@@ -329,6 +329,13 @@
     var originals = $$(".strip-slide", track);
     var n = originals.length;
     if (!n) return;
+
+    // random order on every page load (Fisher-Yates), then re-attach the slides in that order
+    for (var k = n - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1)), t = originals[k];
+      originals[k] = originals[j]; originals[j] = t;
+    }
+    originals.forEach(function (s) { track.appendChild(s); });
     var dotsWrap = $(".strip-dots", strip);
     var DELAY = 5000, pos = 1, moving = false, timer = null, safety = null;
 
