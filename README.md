@@ -19,6 +19,7 @@ js/main.js          Navigation, carousel, counters, filters, modal, form validat
 js/bloodflow.js     Former animated blood-flow hero (no longer loaded; kept so it can be brought back)
 js/publications-data.js   Publication entries from PubMed (edit this to update the list)
 assets/cells/       Pre-rendered 3-D blood-cell sprites (used by the former blood-flow hero; rebuild with tools/build-sprites.*)
+assets/originals/   Full-size source portraits (not used by the pages directly)
 assets/tiles/       Photos for the home page collage, with sources and licences (see ADD-TILE-PHOTOS-HERE.txt)
 assets/logo.svg     Lab logo mark: a slowly turning DNA helix with a healthy and a sickled cell (header, footer).
                     Built by tools/build-logo.js: change that and run `node tools/build-logo.js`
@@ -59,7 +60,7 @@ The top of the home page is a gallery wall of 13 photos in uneven, staggered til
 
 ## Group photos
 
-- **Home page slider:** the full-width slider at the bottom of the page, just above the footer, shows `assets/gallery/group-2.jpg` and `group-3.jpg`. Captions are in `index.html` (search for `strip-slide`). The photo fills the width up to 1200px; on bigger screens it stays centred and a blurred copy of it (the `strip-bg` div, keep its file name the same as the `img`) fills both sides. The `object-position` on each `img` sets which part stays in view (lower % moves the crop up). To add more photos, copy one `<figure class="strip-slide">` block; the dots update themselves.
+- **Home page slider:** the full-width slider at the bottom of the page, just above the footer, shows `assets/gallery/group-2.jpg` and `group-3.jpg`. Captions are in `index.html` (search for `strip-slide`). The slider is a fixed frame at most 1200px wide (7:3 shape) that shrinks with the screen, so photos are always shown whole, never cropped; a blurred copy of the photo (the `strip-bg` div, keep its file name the same as the `img`) fills any spare space. To add more photos, copy one `<figure class="strip-slide">` block; the dots update themselves.
 - **Join the Lab and Participate page banners:** `join.html` shows `assets/gallery/group-3.jpg` and `participate.html` shows `group-2.jpg` across the top. To use a different photo, change the `src` in the `photo-banner` section.
 
 A missing file shows a "Group photo coming soon" placeholder. Wide landscape photos (at least 1800 px wide) look best.
