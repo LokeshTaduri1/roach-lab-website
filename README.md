@@ -16,10 +16,7 @@ contact.html        Contact form, FAQ
 404.html            "Page not found" page (GitHub Pages and Netlify show it automatically for broken links)
 css/styles.css      All styles; brand colors are at the top in :root
 js/main.js          Navigation, carousel, counters, filters, modal, form validation
-js/bloodflow.js     Former animated blood-flow hero (no longer loaded; kept so it can be brought back)
 js/publications-data.js   Publication entries from PubMed (edit this to update the list)
-assets/cells/       Pre-rendered 3-D blood-cell sprites (used by the former blood-flow hero; rebuild with tools/build-sprites.*)
-assets/originals/   Full-size source portraits (not used by the pages directly)
 assets/tiles/       Photos for the home page collage, with sources and licences (see ADD-TILE-PHOTOS-HERE.txt)
 assets/logo.svg     Lab logo mark: a slowly turning DNA helix with a healthy and a sickled cell (header, footer).
                     Built by tools/build-logo.js: change that and run `node tools/build-logo.js`
