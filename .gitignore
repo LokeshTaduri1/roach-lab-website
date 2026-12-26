@@ -9,3 +9,6 @@ Screenshot*.png
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Personal scratch files (originals, screenshots)
+_local/
